@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8B0000">
+<title>ШАУРМА-ЗАПОМИНАЛКА — У Ашота! 🧠🌯 🔊</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Lobster&family=Pangolin&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root {
+    --lavash:#E8B86D;
+    --lavash-dark:#C8943F;
+    --meat:#8B2500;
+    --mustard:#FFC107;
+    --ketchup:#D32F2F;
+    --neon-orange:#FF6B1A;
+    --correct:#4CAF50;
+    --wrong:#E53935;
+    --mnemo:#FFD54F;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-behavior:smooth; }
+  html, body { overflow-x:hidden; width:100%; }
+  body {
+    font-family:'Pangolin', cursive;
+    background:radial-gradient(ellipse at top, #3d1a0a 0%, #1a0a05 60%, #000 100%);
+    color:#fff;
+    min-height:100vh;
+    min-height:100dvh;
+    padding-top:var(--safe-top);
+    padding-bottom:var(--safe-bottom);
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    position:relative;
+  }
+
+  .sign {
+    position:fixed;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:50;
+    font-family:'Lobster', cursive;
+    font-size:clamp(18px, 4.5vw, 28px);
+    color:var(--neon-orange);
+    text-shadow:0 0 10px var(--neon-orange), 0 0 20px var(--neon-orange), 0 0 40px var(--ketchup);
+    letter-spacing:2px;
+    animation:signFlicker 3s infinite;
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  @keyframes signFlicker {
+    0%,100% { opacity:1; }
+    92% { opacity:1; }
+    93% { opacity:.3; }
+    94% { opacity:1; }
+    96% { opacity:.5; }
+    97% { opacity:1; }
+  }
+
+  /* Кнопка звука */
+  .sound-toggle {
+    position:fixed;
+    top:12px;
+    right:12px;
+    z-index:100;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(180deg, var(--neon-orange), var(--ketchup));
+    border:3px solid var(--mustard);
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    box-shadow:0 0 20px var(--neon-orange), 0 4px 0 var(--meat);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all .2s;
+    pointer-events:auto;
+  }
+  .sound-toggle:active {
+    transform:translateY(2px);
+    box-shadow:0 0 20px var(--neon-orange), 0 1px 0 var(--meat);
+  }
+  .sound-toggle.muted {
+    background:linear-gradient(180deg, #555, #333);
+    border-color:#888;
+    box-shadow:0 4px 0 #222;
+    opacity:.7;
+  }
+
+  .container {
+    max-width:900px;
+    margin:0 auto;
+    padding:65px 15px 20px;
+    position:relative;
+    z-index:2;
+  }
+
+  header { text-align:center; padding:15px 10px 10px; margin-bottom:12px; }
+
+  .title {
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(28px, 8vw, 60px);
+    color:var(--mustard);
+    text-shadow:3px 3px 0 var(--ketchup), 6px 6px 0 rgba(0,0,0,.5), 0 0 30px var(--neon-orange);
+    letter-spacing:2px;
+    margin-bottom:6px;
+    line-height:1;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    animation:titlePulse 2s ease-in-out infinite;
+  }
+  @keyframes titlePulse {
+    0%,100% { transform:scale(1); }
+    50% { transform:scale(1.03); }
+  }
+
+  .subtitle {
+    font-family:'Lobster', cursive;
+    font-size:clamp(14px, 3.5vw, 20px);
+    color:var(--lavash);
+    text-shadow:2px 2px 0 #000;
+    padding:0 10px;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+  }
+
+  .ashot-scene {
+    position:relative;
+    height:160px;
+    margin:10px auto;
+    max-width:380px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    gap:8px;
+  }
+  .car {
+    position:relative;
+    width:150px;
+    height:70px;
+    margin-bottom:8px;
+  }
+  .car-body {
+    position:absolute;
+    bottom:0;
+    width:150px;
+    height:42px;
+    background:linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+    border-radius:12px 12px 5px 5px;
+    border:2px solid #333;
+    box-shadow:0 5px 15px rgba(0,0,0,.8);
+  }
+  .car-top {
+    position:absolute;
+    bottom:38px;
+    left:22px;
+    width:110px;
+    height:30px;
+    background:linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+    border-radius:8px 8px 0 0;
+    border:2px solid #333;
+    border-bottom:none;
+  }
+  .car-wheel {
+    position:absolute;
+    bottom:-6px;
+    width:22px; height:22px;
+    background:radial-gradient(circle, #444 30%, #000 70%);
+    border-radius:50%;
+    border:2px solid #222;
+    animation:wheelSpin 1s linear infinite;
+  }
+  .car-wheel.left { left:18px; }
+  .car-wheel.right { right:18px; }
+  @keyframes wheelSpin { to { transform:rotate(360deg); } }
+
+  .shawarma-hand {
+    position:absolute;
+    bottom:45px;
+    left:50%;
+    transform:translateX(-50%);
+    animation:handWave 1.5s ease-in-out infinite;
+    z-index:10;
+  }
+  .hand-arm {
+    width:12px; height:32px;
+    background:linear-gradient(180deg, #D4A574, #B8885A);
+    border-radius:6px;
+    margin:0 auto;
+  }
+  .hand-fist {
+    width:18px; height:18px;
+    background:linear-gradient(180deg, #D4A574, #B8885A);
+    border-radius:50%;
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    border:2px solid #8B5A2B;
+  }
+  .shawarma-roll {
+    position:absolute;
+    top:-38px;
+    left:50%;
+    transform:translateX(-50%) rotate(-15deg);
+    width:28px; height:42px;
+    background:linear-gradient(180deg, var(--lavash) 0%, var(--lavash-dark) 100%);
+    border-radius:6px 6px 12px 12px;
+    border:2px solid var(--lavash-dark);
+  }
+  .shawarma-roll::before {
+    content:'🧠';
+    position:absolute;
+    top:5px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:14px;
+  }
+  @keyframes handWave {
+    0%,100% { transform:translateX(-50%) rotate(-10deg); }
+    50% { transform:translateX(-50%) rotate(15deg); }
+  }
+
+  .ashot {
+    position:relative;
+    width:85px;
+    height:135px;
+    animation:ashotIdle 2s ease-in-out infinite;
+  }
+  .ashot.dancing { animation:ashotDance .4s ease-in-out infinite; }
+  .ashot.speaking { animation:ashotSpeak .3s ease-in-out infinite; }
+  .ashot-head {
+    width:60px; height:62px;
+    background:linear-gradient(180deg, #E8B888, #C89468);
+    border-radius:50% 50% 45% 45%;
+    margin:0 auto;
+    position:relative;
+    border:2px solid #8B5A2B;
+  }
+  .ashot-papaha {
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    width:68px; height:28px;
+    background:linear-gradient(180deg, #2a1810, #1a0a05);
+    border-radius:50% 50% 10% 10%;
+    border:2px solid #000;
+  }
+  .ashot-mouth {
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:14px;
+    height:6px;
+    background:#4a1a0a;
+    border-radius:0 0 50% 50%;
+    transition:all .1s;
+  }
+  .ashot-mouth.open {
+    height:10px;
+    width:16px;
+    background:#2a0a05;
+  }
+  .ashot-mustache {
+    position:absolute;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:42px; height:10px;
+    background:#1a0a05;
+    border-radius:50% 50% 20% 20%;
+  }
+  .ashot-eye {
+    position:absolute;
+    top:24px;
+    width:7px; height:8px;
+    background:#000;
+    border-radius:50%;
+  }
+  .ashot-eye.left { left:15px; }
+  .ashot-eye.right { right:15px; }
+  .ashot-eye.happy {
+    height:3px;
+    border-radius:0 0 50% 50%;
+    top:27px;
+  }
+  .ashot-body {
+    width:68px; height:58px;
+    background:linear-gradient(180deg, #fff 0%, #e0e0e0 100%);
+    border-radius:16px 16px 8px 8px;
+    margin:-4px auto 0;
+    position:relative;
+    border:2px solid #8B5A2B;
+  }
+  .ashot-apron {
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:50px; height:42px;
+    background:linear-gradient(180deg, var(--ketchup), #a00);
+    border-radius:4px;
+    border:2px solid #8B0000;
+  }
+  .ashot-apron::before {
+    content:'МОЗГИ';
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-family:'Russo One', sans-serif;
+    font-size:8px;
+    color:var(--mustard);
+    letter-spacing:1px;
+  }
+  @keyframes ashotIdle {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-3px); }
+  }
+  @keyframes ashotDance {
+    0%,100% { transform:translateY(0) rotate(-5deg); }
+    25% { transform:translateY(-12px) rotate(5deg); }
+    50% { transform:translateY(0) rotate(-5deg); }
+    75% { transform:translateY(-8px) rotate(5deg); }
+  }
+  @keyframes ashotSpeak {
+    0%,100% { transform:translateY(0) scale(1); }
+    50% { transform:translateY(-2px) scale(1.02); }
+  }
+
+  .speech-bubble {
+    position:absolute;
+    top:-5px;
+    right:-70px;
+    background:#fff;
+    color:#000;
+    padding:7px 10px;
+    border-radius:12px;
+    font-family:'Pangolin', cursive;
+    font-size:clamp(10px, 2.5vw, 13px);
+    font-weight:700;
+    max-width:120px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,.3);
+    border:2px solid var(--ketchup);
+    line-height:1.2;
+    z-index:20;
+  }
+  .speech-bubble::before {
+    content:'';
+    position:absolute;
+    left:-8px;
+    top:12px;
+    width:0; height:0;
+    border-top:6px solid transparent;
+    border-bottom:6px solid transparent;
+    border-right:8px solid #fff;
+  }
+
+  .mode-bar {
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin:12px 0;
+    flex-wrap:wrap;
+  }
+  .mode-btn {
+    padding:10px 18px;
+    background:rgba(139,37,0,.6);
+    border:2px solid var(--lavash-dark);
+    border-radius:25px;
+    color:var(--lavash);
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(12px, 3vw, 15px);
+    cursor:pointer;
+    transition:all .2s;
+    text-transform:uppercase;
+  }
+  .mode-btn.active {
+    background:var(--neon-orange);
+    color:#fff;
+    border-color:var(--neon-orange);
+    box-shadow:0 0 15px var(--neon-orange);
+  }
+
+  .filter-bar {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    justify-content:center;
+    margin:10px 0;
+  }
+  .filter-btn {
+    padding:5px 10px;
+    background:rgba(139,37,0,.5);
+    border:2px solid var(--lavash-dark);
+    border-radius:18px;
+    color:var(--lavash);
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(9px, 2.3vw, 12px);
+    cursor:pointer;
+    transition:all .2s;
+    text-transform:uppercase;
+  }
+  .filter-btn.active {
+    background:var(--mustard);
+    color:var(--meat);
+    border-color:var(--mustard);
+  }
+
+  .stats {
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin-bottom:12px;
+  }
+
+  .stat-box {
+    background:linear-gradient(180deg, var(--lavash) 0%, var(--lavash-dark) 100%);
+    border:3px solid var(--meat);
+    border-radius:15px;
+    padding:10px 4px;
+    text-align:center;
+    box-shadow:0 4px 0 var(--meat);
+  }
+
+  .stat-label {
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(8px, 2.2vw, 11px);
+    color:var(--meat);
+    margin-bottom:3px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+  }
+
+  .stat-value {
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(18px, 5vw, 28px);
+    color:var(--ketchup);
+    text-shadow:1px 1px 0 rgba(0,0,0,.3);
+  }
+
+  .progress-container {
+    background:linear-gradient(180deg, #2a1810, #1a0a05);
+    border:3px solid var(--lavash-dark);
+    border-radius:20px;
+    height:30px;
+    margin-bottom:15px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 4px 0 var(--meat);
+  }
+
+  .progress-bar {
+    height:100%;
+    background:linear-gradient(90deg, var(--ketchup), var(--neon-orange), var(--mustard));
+    width:0%;
+    transition:width .5s;
+  }
+
+  .progress-text {
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(11px, 2.8vw, 14px);
+    color:#fff;
+    text-shadow:2px 2px 0 #000;
+    z-index:2;
+  }
+
+  .quiz-card {
+    background:linear-gradient(180deg, #3d1a0a 0%, #2a1005 100%);
+    border:4px solid var(--lavash-dark);
+    border-radius:22px;
+    padding:22px 18px;
+    box-shadow:0 8px 0 var(--meat), 0 12px 25px rgba(0,0,0,.5);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .category-badge {
+    display:inline-block;
+    padding:5px 12px;
+    background:linear-gradient(180deg, var(--mustard), #FFA000);
+    border:3px solid var(--meat);
+    border-radius:18px;
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(10px, 2.5vw, 13px);
+    color:var(--meat);
+    margin-bottom:10px;
+    letter-spacing:1px;
+    box-shadow:0 3px 0 var(--meat);
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    text-transform:uppercase;
+  }
+
+  .question-number {
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(12px, 3vw, 15px);
+    color:var(--neon-orange);
+    margin-bottom:10px;
+    text-shadow:0 0 8px var(--neon-orange);
+  }
+
+  .question-text {
+    font-family:'Pangolin', cursive;
+    font-size:clamp(14px, 3.8vw, 19px);
+    line-height:1.5;
+    margin-bottom:18px;
+    color:#fff;
+    font-weight:700;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    hyphens:auto;
+    -webkit-hyphens:auto;
+    text-shadow:1px 1px 0 rgba(0,0,0,.5);
+  }
+
+  .answers { display:grid; gap:9px; }
+
+  .answer-btn {
+    background:linear-gradient(180deg, var(--lavash) 0%, var(--lavash-dark) 100%);
+    border:3px solid var(--meat);
+    border-radius:14px;
+    padding:12px 14px;
+    text-align:left;
+    font-family:'Pangolin', cursive;
+    font-size:clamp(13px, 3.3vw, 16px);
+    color:var(--meat);
+    font-weight:700;
+    cursor:pointer;
+    transition:all .2s;
+    line-height:1.4;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    hyphens:auto;
+    -webkit-hyphens:auto;
+    min-height:46px;
+    display:flex;
+    align-items:center;
+    box-shadow:0 4px 0 var(--meat);
+  }
+
+  .answer-btn:hover:not(:disabled) {
+    transform:translateY(-2px);
+    box-shadow:0 6px 0 var(--meat);
+  }
+
+  .answer-btn:active:not(:disabled) {
+    transform:translateY(2px);
+    box-shadow:0 1px 0 var(--meat);
+  }
+
+  .answer-btn:disabled { cursor:not-allowed; }
+
+  .answer-btn.correct {
+    border-color:var(--correct);
+    background:linear-gradient(180deg, #81C784, #4CAF50);
+    box-shadow:0 4px 0 #2E7D32, 0 0 15px var(--correct);
+    color:#fff;
+    animation:correctBounce .5s;
+  }
+
+  .answer-btn.wrong {
+    border-color:var(--wrong);
+    background:linear-gradient(180deg, #EF5350, #C62828);
+    box-shadow:0 4px 0 #8B0000, 0 0 15px var(--wrong);
+    color:#fff;
+    animation:shake .5s;
+  }
+
+  @keyframes correctBounce {
+    0%,100% { transform:scale(1); }
+    30% { transform:scale(1.04) rotate(-2deg); }
+    60% { transform:scale(.98) rotate(2deg); }
+  }
+
+  @keyframes shake {
+    0%,100% { transform:translateX(0); }
+    20% { transform:translateX(-6px); }
+    40% { transform:translateX(6px); }
+    60% { transform:translateX(-4px); }
+    80% { transform:translateX(4px); }
+  }
+
+  .feedback {
+    margin-top:15px;
+    padding:14px;
+    border-radius:18px;
+    text-align:center;
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(14px, 3.5vw, 18px);
+    font-weight:700;
+    display:none;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    line-height:1.4;
+  }
+
+  .feedback.show { display:block; animation:fadeIn .5s; }
+
+  .feedback.correct {
+    background:linear-gradient(180deg, #81C784, #4CAF50);
+    border:3px solid #2E7D32;
+    color:#fff;
+    box-shadow:0 4px 0 #2E7D32;
+  }
+
+  .feedback.wrong {
+    background:linear-gradient(180deg, #EF5350, #C62828);
+    border:3px solid #8B0000;
+    color:#fff;
+    box-shadow:0 4px 0 #8B0000;
+  }
+
+  .feedback .sub-text {
+    display:block;
+    margin-top:6px;
+    font-family:'Pangolin', cursive;
+    font-size:clamp(12px, 3vw, 15px);
+    color:#fff;
+    font-weight:400;
+  }
+
+  .feedback .correct-answer {
+    display:block;
+    margin-top:8px;
+    color:var(--mustard);
+    font-family:'Pangolin', cursive;
+    font-size:clamp(13px, 3.2vw, 16px);
+    font-weight:700;
+  }
+
+  .mnemo-box {
+    margin-top:12px;
+    padding:14px;
+    background:linear-gradient(135deg, rgba(255,213,79,.2), rgba(255,152,0,.15));
+    border:3px dashed var(--mnemo);
+    border-radius:16px;
+    text-align:center;
+    font-family:'Pangolin', cursive;
+    font-size:clamp(14px, 3.5vw, 17px);
+    color:var(--mnemo);
+    font-weight:700;
+    line-height:1.5;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    display:none;
+    animation:fadeIn .6s;
+    text-shadow:1px 1px 0 rgba(0,0,0,.5);
+  }
+  .mnemo-box.show { display:block; }
+  .mnemo-box::before {
+    content:'🧠 ЗАПОМНИ, БРАТ:';
+    display:block;
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(11px, 2.8vw, 14px);
+    color:var(--neon-orange);
+    margin-bottom:6px;
+    letter-spacing:1px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity:0; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .next-btn {
+    margin-top:15px;
+    padding:13px 22px;
+    background:linear-gradient(180deg, var(--neon-orange), var(--ketchup));
+    color:#fff;
+    border:3px solid var(--meat);
+    border-radius:22px;
+    font-family:'Russo One', sans-serif;
+    font-weight:700;
+    font-size:clamp(14px, 3.5vw, 18px);
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    transition:all .2s;
+    display:none;
+    width:100%;
+    min-height:50px;
+    box-shadow:0 5px 0 var(--meat), 0 0 15px var(--neon-orange);
+  }
+
+  .next-btn.show { display:block; }
+
+  .next-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 7px 0 var(--meat);
+  }
+  .next-btn:active {
+    transform:translateY(3px);
+    box-shadow:0 1px 0 var(--meat);
+  }
+
+  .final-screen {
+    text-align:center;
+    padding:25px 15px;
+    display:none;
+  }
+
+  .final-screen.show { display:block; }
+
+  .final-title {
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(28px, 8vw, 52px);
+    color:var(--mustard);
+    text-shadow:3px 3px 0 var(--ketchup), 6px 6px 0 rgba(0,0,0,.5), 0 0 25px var(--neon-orange);
+    margin-bottom:18px;
+    line-height:1.1;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    animation:titlePulse 2s ease-in-out infinite;
+  }
+
+  .final-score {
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(26px, 8vw, 46px);
+    color:var(--neon-orange);
+    text-shadow:3px 3px 0 #000, 0 0 15px var(--neon-orange);
+    margin-bottom:12px;
+  }
+
+  .final-message {
+    font-family:'Pangolin', cursive;
+    font-size:clamp(14px, 3.5vw, 20px);
+    color:var(--lavash);
+    margin-bottom:20px;
+    line-height:1.5;
+    padding:0 10px;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    font-weight:700;
+  }
+
+  .restart-btn {
+    padding:14px 25px;
+    background:linear-gradient(180deg, var(--neon-orange), var(--ketchup));
+    color:#fff;
+    border:3px solid var(--meat);
+    border-radius:28px;
+    font-family:'Russo One', sans-serif;
+    font-weight:700;
+    font-size:clamp(15px, 3.8vw, 20px);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:all .2s;
+    width:100%;
+    max-width:400px;
+    min-height:55px;
+    box-shadow:0 5px 0 var(--meat);
+    margin:5px auto;
+    display:block;
+  }
+
+  .restart-btn:hover {
+    transform:translateY(-2px);
+    box-shadow:0 7px 0 var(--meat);
+  }
+
+  .flying-shawarma {
+    position:fixed;
+    font-size:35px;
+    pointer-events:none;
+    z-index:100;
+    animation:flyUp 1.5s ease-out forwards;
+  }
+  @keyframes flyUp {
+    0% { transform:translateY(0) rotate(0) scale(1); opacity:1; }
+    100% { transform:translateY(-400px) rotate(720deg) scale(.3); opacity:0; }
+  }
+
+  /* Индикатор озвучки */
+  .speaking-indicator {
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,.85);
+    border:2px solid var(--neon-orange);
+    border-radius:25px;
+    padding:8px 18px;
+    color:var(--mustard);
+    font-family:'Russo One', sans-serif;
+    font-size:clamp(11px, 2.8vw, 14px);
+    z-index:200;
+    display:none;
+    box-shadow:0 0 20px var(--neon-orange);
+    white-space:nowrap;
+    max-width:90vw;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .speaking-indicator.show {
+    display:block;
+    animation:fadeIn .3s;
+  }
+  .speaking-indicator::before {
+    content:'🔊 ';
+  }
+
+  @media (max-width: 480px) {
+    .container { padding:60px 10px 15px; }
+    header { padding:10px 5px 8px; }
+    .quiz-card { padding:16px 12px; border-radius:18px; }
+    .stats { gap:5px; }
+    .stat-box { padding:8px 3px; border-radius:12px; }
+    .answer-btn { padding:10px 12px; border-radius:10px; }
+    .ashot-scene { height:130px; }
+    .ashot { width:70px; height:110px; }
+    .ashot-head { width:50px; height:52px; }
+    .ashot-papaha { width:56px; height:22px; top:-16px; }
+    .ashot-body { width:56px; height:48px; }
+    .ashot-apron { width:42px; height:34px; }
+    .car { width:120px; height:55px; }
+    .car-body { width:120px; height:34px; }
+    .car-top { width:88px; height:24px; left:18px; bottom:30px; }
+    .speech-bubble { right:-55px; max-width:100px; font-size:9px; }
+    .sound-toggle { width:44px; height:44px; font-size:20px; top:10px; right:10px; }
+  }
+
+  @media (min-width: 768px) {
+    .container { padding:75px 25px 25px; }
+    .quiz-card { padding:30px 25px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sign">🧠 ШАУРМА-МОЗГИ 🌯</div>
+
+<!-- Кнопка звука -->
+<button class="sound-toggle" id="soundToggle" onclick="toggleSound()" title="Вкл/Выкл звук">🔊</button>
+
+<div class="container">
+  <header>
+    <h1 class="title">ЗАПОМИНАЛКА</h1>
+    <p class="subtitle">Брат, Ашот научит запоминать! 🧠🌯</p>
+
+    <div class="ashot-scene">
+      <div class="car">
+        <div class="car-top"></div>
+        <div class="car-body"></div>
+        <div class="car-wheel left"></div>
+        <div class="car-wheel right"></div>
+        <div class="shawarma-hand">
+          <div class="shawarma-roll"></div>
+          <div class="hand-fist"></div>
+          <div class="hand-arm"></div>
+        </div>
+      </div>
+
+      <div class="ashot" id="ashot">
+        <div class="ashot-head">
+          <div class="ashot-papaha"></div>
+          <div class="ashot-eye left" id="eyeL"></div>
+          <div class="ashot-eye right" id="eyeR"></div>
+          <div class="ashot-mustache"></div>
+          <div class="ashot-mouth" id="mouth"></div>
+        </div>
+        <div class="ashot-body">
+          <div class="ashot-apron"></div>
+        </div>
+        <div class="speech-bubble" id="speech">Салам, брат!</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="mode-bar">
+    <button class="mode-btn active" data-mode="test" onclick="setMode('test')">🎯 ТЕСТ</button>
+    <button class="mode-btn" data-mode="learn" onclick="setMode('learn')">📖 ЗАУЧИВАНИЕ</button>
+    <button class="mode-btn" data-mode="mistakes" onclick="setMode('mistakes')">💔 ОШИБКИ</button>
+  </div>
+
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-cat="all">ВСЕ</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-label">🌯 Шаурмы</div>
+      <div class="stat-value" id="score">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">✅ Верно</div>
+      <div class="stat-value" id="correct">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">💔 Ошибки</div>
+      <div class="stat-value" id="wrong">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">🧠 Запом</div>
+      <div class="stat-value" id="memorized">0</div>
+    </div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="progress-text" id="progressText">0 / 0</div>
+  </div>
+
+  <div id="quizContainer">
+    <div class="quiz-card">
+      <div class="category-badge" id="category"></div>
+      <div class="question-number" id="questionNumber"></div>
+      <div class="question-text" id="questionText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="mnemo-box" id="mnemo"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">🌯 Дальше, брат!</button>
+    </div>
+  </div>
+
+  <div class="final-screen" id="finalScreen">
+    <h2 class="final-title">МОЗГИ ЗАПОЛНЕНЫ!</h2>
+    <div class="final-score" id="finalScore"></div>
+    <div class="final-message" id="finalMessage"></div>
+    <button class="restart-btn" onclick="restartQuiz()">🔄 Ещё раз, брат!</button>
+    <button class="restart-btn" onclick="setMode('mistakes')" style="background:linear-gradient(180deg, #E53935, #8B0000);">💔 Повторить ошибки</button>
+  </div>
+</div>
+
+<!-- Индикатор озвучки -->
+<div class="speaking-indicator" id="speakingIndicator">Ашот говорит...</div>
+
+<script>
+const questions = [
+  // 1.1 ФАРМАКОКИНЕТИКА
+  {category:"Фармакокинетика", question:"Вещества или их комбинации, применяемые в медицине и проникающие в органы и ткани, — это лекарственные:", correct:"препараты", wrong:["вещества","соединения","элементы"], mnemo:"ПРЕпараты = ПРЕникают в ткани. Оба слова на ПРЕ-!"},
+  {category:"Фармакокинетика", question:"При этиотропной терапии действие лекарственных средств направлено на:", correct:"устранение причины болезни", wrong:["устранение симптомов","патогенетические механизмы","профилактику осложнений"], mnemo:"ЭТИОтропная = ЭТИОлогия (причина). ЭТИО = ПРИЧИНА!"},
+  {category:"Фармакокинетика", question:"При патогенетической терапии действие лекарственных средств направлено на:", correct:"патогенетические механизмы болезни", wrong:["устранение причины болезни","устранение симптомов","профилактику рецидивов"], mnemo:"ПАТОгенетическая = ПАТОгенез (механизм болезни). ПАТО = МЕХАНИЗМ!"},
+  {category:"Фармакокинетика", question:"При симптоматической терапии действие лекарственных средств направлено на:", correct:"устранение отдельных проявлений болезни", wrong:["устранение причины болезни","патогенетические механизмы","профилактику осложнений"], mnemo:"СИМПтоматическая = СИМПтомы (проявления). СИМП = ПРОЯВЛЕНИЯ!"},
+  {category:"Фармакокинетика", question:"Эндобиотики — это:", correct:"аналоги естественных метаболитов организма", wrong:["природные соединения из растений","синтетические вещества","чужеродные для организма соединения"], mnemo:"ЭНДО = внутри, БИО = жизнь. Эндобиотики = то, что УЖЕ внутри организма!"},
+  {category:"Фармакокинетика", question:"Свойствами ксенобиотиков обладают:", correct:"природные и синтетические соединения, не имеющие аналогов в организме", wrong:["аналоги естественных метаболитов","только синтетические вещества","только природные соединения"], mnemo:"КСЕНО = чужой (как ксеноморф из 'Чужого'). Ксенобиотики = ЧУЖЕРОДНЫЕ!"},
+  {category:"Фармакокинетика", question:"Основной механизм всасывания лекарственных средств — это:", correct:"простая диффузия", wrong:["активный транспорт","фильтрация","пиноцитоз"], mnemo:"Всё ПРОСТО как ДИФФеренциация — ПРОСТАЯ ДИФФУЗИЯ главный путь!"},
+  {category:"Фармакокинетика", question:"При пассивной диффузии лекарственные средства проникают через мембраны:", correct:"по градиенту концентрации", wrong:["против градиента концентрации","с затратой энергии","с помощью переносчиков"], mnemo:"ПАССИВНАЯ = ленивая, идёт ПО ГРАДИЕНТУ (с горки, без усилий)!"},
+  {category:"Фармакокинетика", question:"Путем фильтрации через поры всасываются:", correct:"мелкие нейтральные гидрофильные молекулы", wrong:["крупные липофильные молекулы","ионизированные соединения","белковые молекулы"], mnemo:"ФИЛЬТР = сито. Через сито проходят только МЕЛКИЕ + ГИДРОфильные (водные)!"},
+  {category:"Фармакокинетика", question:"Биодоступность достигает 100% при введении лекарственных средств:", correct:"в вену", wrong:["под кожу","внутрь","в мышцу"], mnemo:"ВЕНА = ВЕрнее ВСего. В вену = 100% попадает сразу!"},
+  {category:"Фармакокинетика", question:"Гликопротеин Р — это:", correct:"белок обратного (эффлюксного) выброса лекарственных средств", wrong:["рецептор на поверхности клеток","фермент биотрансформации","транспортный белок плазмы"], mnemo:"Гликопротеин Р = Р = РАЗВОРАЧИВАЕТ обратно (выбрасывает из клетки)!"},
+  {category:"Фармакокинетика", question:"Пресистемная элиминация лекарственных средств — это:", correct:"инактивация в слизистой оболочке тонкой кишки и печени при первом пассаже", wrong:["выведение через почки","метаболизм в легких","экскреция с желчью"], mnemo:"ПРЕсистемная = ПЕРЕД системой (кровотоком). Инактивация в кишечнике и печени ДО крови!"},
+  {category:"Фармакокинетика", question:"Сублингвально принимают лекарственные средства:", correct:"липофильные", wrong:["гидрофильные","ионизированные","крупные молекулы"], mnemo:"СУБлингвально = ПОД языком. Липофильные = ЖИРНЫЕ, проходят через слизистую!"},
+  {category:"Фармакокинетика", question:"Лекарственные средства группы слабых кислот связываются в плазме с:", correct:"альбуминами", wrong:["глобулинами","фибриногеном","липопротеидами"], mnemo:"КИСлоты → АЛЬБумины. Кислый АЛЬБа (белок)!"},
+  {category:"Фармакокинетика", question:"Лекарственные средства группы слабых оснований связываются в плазме с:", correct:"кислым α1-гликопротеином", wrong:["альбуминами","глобулинами","трансферрином"], mnemo:"ОСНования (щелочь) + КИСлый гликопротеин = нейтрализация. Кислота + Щёлочь!"},
+  {category:"Фармакокинетика", question:"Клиренс — это:", correct:"объем жидких сред организма, освобождающихся от лекарственного средства за единицу времени", wrong:["количество выведенного вещества","скорость метаболизма","период полувыведения"], mnemo:"КЛИРенс = ЧИСТить (по-англ. clean). Сколько объёма ОЧИЩАЕТСЯ за время!"},
+  {category:"Фармакокинетика", question:"В клетках биотрансформация лекарственных средств происходит в:", correct:"гладком эндоплазматическом ретикулуме (ЭПР)", wrong:["митохондриях","лизосомах","ядре"], mnemo:"ГЛАДКИЙ ЭПР = фабрика detox. Гладкий как масло, превращает всё!"},
+  {category:"Фармакокинетика", question:"При биотрансформации лекарственных средств образуются продукты:", correct:"более полярные, чем исходное лекарственное средство", wrong:["менее полярные","идентичные исходному веществу","токсичнее исходного"], mnemo:"Полярные = лучше растворяются в воде = легче ВЫВЕСТИ. Биотрансформация делает ПОЛЯРНЕЕ!"},
+  {category:"Фармакокинетика", question:"Полярные конъюгаты не образуются в реакции:", correct:"метилирования", wrong:["глюкуронирования","сульфатирования","ацетилирования"], mnemo:"МЕТИЛ = маленькая неполярная группка (CH3). Метилирование НЕ делает полярным!"},
+
+  // 1.2 ФАРМАКОДИНАМИКА
+  {category:"Фармакодинамика", question:"Первичная фармакологическая реакция — это:", correct:"взаимодействие лекарственных средств с циторецепторами", wrong:["изменение функций органов","терапевтический эффект","побочное действие"], mnemo:"ПЕРвичная = ПЕРвая = связь с рецептором. Всё начинается с рецептора!"},
+  {category:"Фармакодинамика", question:"Вторичная фармакологическая реакция — это:", correct:"изменение метаболизма и функций клеток под влиянием лекарственных средств", wrong:["взаимодействие с циторецепторами","всасывание в кровь","выведение из организма"], mnemo:"ВТОричная = ВТОрая = что происходит ПОСЛЕ связи с рецептором!"},
+  {category:"Фармакодинамика", question:"Лекарственные средства с необратимым действием устанавливают с циторецепторами связь:", correct:"ковалентную", wrong:["водородную","ионную","вандерваальсову"], mnemo:"НЕОБРАТИМО = намертво = КОВАЛЕНТНАЯ связь (самая прочная)!"},
+  {category:"Фармакодинамика", question:"Аффинитет — это способность лекарственных средств:", correct:"связываться с циторецептором", wrong:["вызывать фармакологический эффект","метаболизироваться в печени","выводиться из организма"], mnemo:"АФФинитет = АФФекция (привязанность). Аффинитет = способность ПРИВЯЗАТЬСЯ к рецептору!"},
+  {category:"Фармакодинамика", question:"Внутренняя активность — это способность лекарственных средств:", correct:"вызывать клеточный ответ, обусловленный функцией активированного циторецептора", wrong:["связываться с циторецептором","метаболизироваться в клетках","накапливаться в тканях"], mnemo:"ВНУТРенняя АКТИВность = то, что ВНУТРИ после связывания. АКТИВИРУЕТ клетку!"},
+  {category:"Фармакодинамика", question:"Лекарственные средства, обладающие аффинитетом к циторецепторам, но лишенные внутренней активности, — это:", correct:"антагонисты", wrong:["полные агонисты","частичные агонисты","ингибиторы"], mnemo:"АНТАгонист = против. Связывается, но НЕ активирует. Как замок без ключа!"},
+  {category:"Фармакодинамика", question:"Аденилатциклаза:", correct:"катализирует образование цАМФ", wrong:["активирует протеинкиназу С","катализирует гидролиз фосфатидилинозитолдифосфата","синтезирует АТФ"], mnemo:"АДЕНИЛАТциклаза = делает цАМФ. АДЕн → цАМФ!"},
+  {category:"Фармакодинамика", question:"Местное действие лекарственных средств — это их эффекты:", correct:"на месте применения", wrong:["после всасывания в кровь","после проникновения через гистогематические барьеры","в отдаленных органах"], mnemo:"МЕСТное = МЕСТо нанесения. МЕСТО = локально!"},
+  {category:"Фармакодинамика", question:"При прямом действии лекарственные средства изменяют функции органов в результате:", correct:"влияния на клетки этих органов", wrong:["стимуляции чувствительных нервных окончаний","влияния на другие органы","рефлекторных механизмов"], mnemo:"ПРЯМОЕ = прямо на клетки этого органа. Направил — попал!"},
+  {category:"Фармакодинамика", question:"При косвенном действии лекарственные средства изменяют функции органов в результате:", correct:"влияния на другие органы, функционально связанные с первыми", wrong:["непосредственного влияния на клетки этих органов","местного воздействия","прямой стимуляции рецепторов"], mnemo:"КОСвенное = КОСвенно, через ДРУГИЕ органы. Как домино!"},
+  {category:"Фармакодинамика", question:"Побочные эффекты лекарственных средств проявляются:", correct:"в диапазоне терапевтических доз", wrong:["только в диапазоне токсических доз","только при передозировке","только при длительном применении"], mnemo:"ПОБОЧные = побочка от обычной дозы. В терапевтических дозах!"},
+  {category:"Фармакодинамика", question:"При функциональной кумуляции:", correct:"сохраняются эффекты лекарственных средств после их элиминации", wrong:["в организме накапливаются молекулы лекарственных средств","ускоряется метаболизм","повышается выведение"], mnemo:"ФУНКциональная = накапливается ФУНКЦИЯ (эффект), а не вещество!"},
+  {category:"Фармакодинамика", question:"Синергизм — это:", correct:"усиление действия одного лекарственного средства другим", wrong:["ослабление действия","антагонизм","индифферентное взаимодействие"], mnemo:"СИНергизм = СИН (вместе). СИНергия = УСИЛЕНИЕ вместе!"},
+  {category:"Фармакодинамика", question:"При суммированном синергизме:", correct:"выраженность эффекта комбинации равна арифметической сумме эффектов совместно назначенных лекарственных средств", wrong:["выраженность эффекта превышает сумму","эффект меньше суммы","эффекты не складываются"], mnemo:"СУМмированный = СУМма. 2+2=4, просто СУММА!"},
+  {category:"Фармакодинамика", question:"Химический антагонизм — это:", correct:"взаимодействие токсина и антидота", wrong:["взаимодействие агониста и антагониста","адсорбция одного лекарственного средства другим","физическое связывание"], mnemo:"ХИМИческий = ХИМИческая реакция. Токсин + Антидот = нейтрализация!"},
+  {category:"Фармакодинамика", question:"Физиологический конкурентный антагонизм — это взаимодействие:", correct:"агониста и антагониста", wrong:["агонистов одних и тех же циторецепторов","токсина и антидота в химической реакции","лекарственных средств с разным механизмом"], mnemo:"КОНКУРентный = КОНКУРенция за рецептор. Агонист vs Антагонист!"},
+  {category:"Фармакодинамика", question:"Широта терапевтического действия — это:", correct:"диапазон между средней терапевтической и минимальной токсической дозами", wrong:["диапазон между средней и максимальной терапевтическими дозами","отношение эффективной дозы к летальной","разница между минимальной и максимальной дозами"], mnemo:"ШИРОТА = расстояние от ПОЛЬЗЫ до ТОКСИЧНОСТИ!"},
+
+  // 3.1 АДРЕНЕРГИЧЕСКИЕ
+  {category:"Адренергические", question:"Норэпинефрин уменьшает ЧСС в результате:", correct:"рефлекторного повышения тонуса блуждающего нерва", wrong:["прямой активации центра блуждающего нерва","усиления передачи в парасимпатических ганглиях","блокады β1-адренорецепторов"], mnemo:"НОРЭпинефрин → давление вверх → РЕФЛЕКС → блуждающий нерв тормозит сердце!"},
+  {category:"Адренергические", question:"Норэпинефрин применяют для:", correct:"купирования сосудистого коллапса", wrong:["курсового лечения артериальной гипотензии","купирования анафилактического шока","лечения хронической сердечной недостаточности"], mnemo:"НОРЭпинефрин = НОРмализует ЭПизод коллапса. Сосудистый коллапс!"},
+  {category:"Адренергические", question:"Топический деконгестант с наиболее длительным действием — это:", correct:"оксиметазолин", wrong:["нафазолин","ксилометазолин","фенилэфрин"], mnemo:"ОКСиметазолин = ОКС + МЕТА (долго) + ЗОЛИН. Самый ДОЛГИЙ!"},
+  {category:"Адренергические", question:"Небиволол расширяет сосуды в результате:", correct:"стимуляции выделения оксида азота (NO) из эндотелия сосудов", wrong:["блокады β1-адренорецепторов","активации β2-адренорецепторов","блокады α1-адренорецепторов"], mnemo:"НЕБИБолол = НОВЫЙ β-блокатор + NO (оксид азота). Расширяет через NO!"},
+
+  // 3.2 ХОЛИНЕРГИЧЕСКИЕ
+  {category:"Холинергические", question:"М2-холинорецепторы локализованы в:", correct:"сердце", wrong:["экзокринных железах","гладких мышцах сосудов","эндотелии сосудов"], mnemo:"М2 = М2 (два) = два предсердия = СЕРДЦЕ!"},
+  {category:"Холинергические", question:"Селективный м-холиномиметик — это:", correct:"пилокарпин", wrong:["атропин","неостигмина метилсульфат","карбохол"], mnemo:"ПИЛОкарпин = ПИЛОчит (маленький) = СЕЛЕКТИВНЫЙ м-холиномиметик!"},
+  {category:"Холинергические", question:"Пилокарпин суживает зрачки в результате:", correct:"активации м3-холинорецепторов круговой мышцы радужки", wrong:["блокады α1-адренорецепторов радиальной мышцы","активации м3-холинорецепторов цилиарной мышцы","блокады м-холинорецепторов"], mnemo:"КРУГováя мышца сужает = ЗРАЧОК СУЖАЕТСЯ. М3 → круговая → миоз!"},
+  {category:"Холинергические", question:"Пилокарпин уменьшает внутриглазное давление в результате:", correct:"улучшения оттока внутриглазной жидкости", wrong:["уменьшения продукции внутриглазной жидкости","спазма аккомодации","сужения сосудов глаза"], mnemo:"ПИЛОкарпин = ПИЛОчка (отток). Улучшает ОТТОК жидкости!"},
+  {category:"Холинергические", question:"Пилокарпин вызывает спазм аккомодации в результате:", correct:"сокращения цилиарной мышцы", wrong:["сокращения круговой мышцы радужки","расслабления радиальной мышцы радужки","расслабления цилиарной мышцы"], mnemo:"ЦИЛИарная мышца = для АККОМОДАЦИИ. Сокращается → спазм!"},
+  {category:"Холинергические", question:"Мускарин и атропин — это антагонисты:", correct:"физиологические конкурентные", wrong:["физиологические неконкурентные","химические","физические"], mnemo:"МУСкарин + АТРопин = оба на М-рецепторы = КОНКУРентные!"},
+  {category:"Холинергические", question:"Цитизин применяют:", correct:"для облегчения отказа от курения", wrong:["при артериальной гипотензии","для лечения глаукомы","при брадикардии"], mnemo:"ЦИТизин = ЦИТгаретта (сигарета). Помогает БРОСИТЬ КУРИТЬ!"},
+  {category:"Холинергические", question:"Атропин и пилокарпин — это антагонисты физиологические:", correct:"конкурентные односторонние", wrong:["неконкурентные","конкурентные двусторонние","химические"], mnemo:"Атропин блокирует, пилокарпин активирует. ОДНОСТОРОННИЕ!"},
+  {category:"Холинергические", question:"Атропин и галантамин — это антагонисты:", correct:"физиологические неконкурентные", wrong:["физиологические конкурентные","химические","физические"], mnemo:"АТРопин + ГАЛантамин = разные механизмы. НЕКОНКУРентные!"},
+
+  // 5.4 АНТИГИПЕРТЕНЗИВНЫЕ
+  {category:"Антигипертензивные", question:"Синдром отдачи возникает при прекращении приема:", correct:"клонидина", wrong:["гуанфацина","метилдопы","пропранолола"], mnemo:"КЛОНИдин = КЛОН (давление вниз). Бросил = ОТДАЧА (давление вверх)!"},
+  {category:"Антигипертензивные", question:"Выделение оксида азота из эндотелия сосудов повышает:", correct:"небиволол", wrong:["метопролол","атенолол","бисопролол"], mnemo:"НЕБИБолол = НОВЫЙ + NO. Только НЕБИВОЛОЛ повышает NO!"},
+  {category:"Антигипертензивные", question:"α,β-Адреноблокатор — это:", correct:"карведилол", wrong:["пропранолол","небиволол","метопролол"], mnemo:"КАРВЕдилол = КАРе + ВЕ (два: α и β). ДВА блока!"},
+  {category:"Антигипертензивные", question:"Рефлекторную тахикардию вызывает:", correct:"нифедипин в таблетках с быстрым высвобождением", wrong:["нифедипин в таблетках с замедленным высвобождением","пропранолол","верапамил"], mnemo:"БЫСТРОЕ высвобождение = БЫСТРОЕ падение давления = РЕФЛЕКС тахикардия!"},
+
+  // 5.5 АНТИАНГИНАЛЬНЫЕ
+  {category:"Антиангинальные", question:"Биодоступность нитроглицерина в дозе 0,5 мг при приеме внутрь составляет:", correct:"0%", wrong:["100%","20%","50%"], mnemo:"НИТРОглицерин внутрь = 0%. ПРЕсистемная элиминация 100%!"},
+  {category:"Антиангинальные", question:"Наибольшей биодоступностью при приеме внутрь обладает:", correct:"изосорбида мононитрат", wrong:["изосорбида динитрат","нитроглицерин","изосорбида тринитрат"], mnemo:"МОНОнитрат = ОДИН нитрат = лучше всасывается. МОНО > ДИ > ТРИ!"},
+  {category:"Антиангинальные", question:"Блокаторы кальциевых каналов:", correct:"расширяют артерии", wrong:["расширяют вены","суживают артерии","не влияют на сосуды"], mnemo:"Кальций = сокращение. Блокатор кальция = РАССЛАБЛЕНИЕ = расширение АРТЕРИЙ!"},
+  {category:"Антиангинальные", question:"Частоту сердечных сокращений селективно уменьшает:", correct:"ивабрадин", wrong:["нифедипин","нитроглицерин","амлодипин"], mnemo:"ИВАбрадин = ИВА + бради (медленный). МЕДЛЕННЫЙ сердцебиение!"},
+  {category:"Антиангинальные", question:"Ивабрадин в синусном узле сердца блокирует:", correct:"f-каналы", wrong:["кальциевые каналы","β-адренорецепторы","натриевые каналы"], mnemo:"Ивабрадин → f-каналы. F = funny channels (забавные каналы)!"},
+
+  // 5.10 РАС
+  {category:"РАС", question:"Фосфинильную группу содержит:", correct:"фозиноприл", wrong:["эналаприл","каптоприл","лизиноприл"], mnemo:"ФОЗИноприл = ФОСфор. ФОЗИ = ФОСфор!"},
+  {category:"РАС", question:"Ингибитор неприлизина — это:", correct:"сакубитрил", wrong:["каптоприл","ирбесартан","валсартан"], mnemo:"САКУбитрил = САКура + битрил. Ингибитор НЕПРИлизина!"},
+  {category:"РАС", question:"Сакубитрил совместно с валсартаном применяют при:", correct:"ХСН", wrong:["артериальной гипертензии","аритмии","сахарном диабете 2-го типа"], mnemo:"САКУбитрил + ВАЛсартан = ХСН. Сердце!"},
+
+  // 5.14 АНТИАГРЕГАНТЫ
+  {category:"Антиагреганты", question:"Активаторы тромбоцитов фосфолипидной природы — это:", correct:"тромбоксан А2", wrong:["серотонин","ФАТ","простациклин"], mnemo:"ТРОМБОксан = ТРОМБ + А2. Активирует ТРОМБоциты!"},
+  {category:"Антиагреганты", question:"Ацетилсалициловую кислоту как антиагрегант применяют в дозах:", correct:"75-150 мг/сут", wrong:["2-3 г/сут","300-500 мг/сут","1-2 г/сут"], mnemo:"АСК антиагрегант = МАЛЕНЬКИЕ дозы 75-150 мг!"},
+
+  // 5.15 АНТИКОАГУЛЯНТЫ
+  {category:"Антикоагулянты", question:"Ривароксабан:", correct:"блокирует активный центр фактора свертывания Ха", wrong:["блокирует активный центр тромбина","активирует антитромбин III","ингибирует фактор IIa"], mnemo:"РиВАРОКСАбан = Рива + ХА. Блокирует фактор ХА!"},
+  {category:"Антикоагулянты", question:"При кровотечении, вызванном гепарином натрия, применяют:", correct:"протамина сульфат", wrong:["менадиона натрия бисульфит","эноксапарин натрия","витамин К1"], mnemo:"ГЕПАРИН + ПРОТАМИН = нейтрализация!"},
+  {category:"Антикоагулянты", question:"Витамин К1:", correct:"синтезируется микрофлорой толстой кишки", wrong:["является синтетическим соединением","содержится в растениях","синтезируется в печени"], mnemo:"К1 = Кишечник. Витамин К1 делают БАКТЕРИИ в КИШЕЧНИКЕ!"},
+  {category:"Антикоагулянты", question:"Варфарин:", correct:"запрещен для приема при беременности из-за опасности тератогенного действия", wrong:["применяют для профилактики тромбоэмболических осложнений при беременности","безопасен в первом триместре","не проникает через плаценту"], mnemo:"ВАРфарин = ВАРвар (жестокий). Опасен для ПЛОДА!"},
+
+  // 5.11 МОЧЕГОННЫЕ
+  {category:"Мочегонные", question:"Диурез наиболее эффективно повышается в результате:", correct:"торможения реабсорбции ионов и воды в канальцах почек", wrong:["увеличения фильтрации в клубочках почек","усиления сердечного выброса","расширения почечных сосудов"], mnemo:"ДИУрез = ДИУ (моча). Тормозим РЕАБСОРБЦИЮ = больше мочи!"},
+  {category:"Мочегонные", question:"Мочегонные средства, тормозящие реабсорбцию ионов, — это:", correct:"салуретики", wrong:["гидруретики","осмотические диуретики","ингибиторы карбоангидразы"], mnemo:"САЛуретики = САЛь (соль). Тормозят РЕАБСОРБЦИЮ СОЛЕЙ!"},
+  {category:"Мочегонные", question:"Повышают преимущественно водный диурез:", correct:"осмотические мочегонные средства", wrong:["калийсберегающие мочегонные средства","сильнодействующие мочегонные средства","тиазиды"], mnemo:"ОСМОС = вода. ОСМОТИЧЕСкие = ВОДНЫЙ диурез!"},
+  {category:"Мочегонные", question:"Реабсорбцию ионов натрия в проксимальных извитых канальцах почек тормозят:", correct:"ингибиторы карбоангидразы", wrong:["калийсберегающие мочегонные средства","мочегонные средства группы тиазидов","петлевые диуретики"], mnemo:"ПРОКСимальные = ИНГИБИТОРЫ карбоангидразы!"},
+  {category:"Мочегонные", question:"Реабсорбцию ионов натрия в восходящем колене петли нефрона тормозят:", correct:"сильнодействующие мочегонные средства", wrong:["калийсберегающие мочегонные средства","ингибиторы карбоангидразы","мочегонные средства группы тиазидов"], mnemo:"ПЕТЛЯ = СИЛЬНОДЕЙСТВУЮЩИЕ (фуросемид). Петля = мощь!"},
+  {category:"Мочегонные", question:"Осмотическое мочегонное средство — это:", correct:"маннитол", wrong:["ацетазоламид","спиронолактон","фуросемид"], mnemo:"МАННИтол = МАННа (сладкая). ОСМОС = сладкое тянет воду!"},
+  {category:"Мочегонные", question:"Фуросемид нарушает реабсорбцию ионов:", correct:"в петле нефрона", wrong:["в дистальных извитых канальцах почек","собирательных трубочках почек","проксимальных извитых канальцах почек"], mnemo:"ФУРОсемид = ФУРия (ярость) = ПЕТЛЯ нефрона!"},
+  {category:"Мочегонные", question:"Фуросемид в апикальной мембране нефроцитов:", correct:"ингибирует симпорт Na+-K+-2Cl-", wrong:["ингибирует симпорт Na+-Cl-","блокирует натриевые каналы","активирует калиевые каналы"], mnemo:"ФУРОсемид = Na-K-2Cl. Три иона вместе!"},
+  {category:"Мочегонные", question:"Тиазиды и тиазидоподобные средства нарушают реабсорбцию ионов в:", correct:"начальном сегменте дистальных извитых канальцев почек", wrong:["проксимальных извитых канальцах почек","петле нефрона","собирательных трубочках почек"], mnemo:"ТИАЗиды = ТИ (три) = ДИСтальные канальцы!"},
+  {category:"Мочегонные", question:"Латентный период мочегонного действия спиронолактона обусловлен:", correct:"необходимостью инактивации в нефроцитах ранее синтезированных альдостерониндуцированных белков", wrong:["его медленным преобразованием в активный метаболит","быстрым выведением из организма","связыванием с белками плазмы"], mnemo:"СПИРОнолактон = работает через ГЕНЫ. Нужно время!"},
+  {category:"Мочегонные", question:"Эплеренон:", correct:"блокирует рецепторы минералокортикоидов в почках", wrong:["блокирует рецепторы андрогенов","прямо блокирует натриевые каналы нефроцитов","активирует рецепторы альдостерона"], mnemo:"ЭПЛеренон = ЭПЛ (новый спиронолактон). Блокирует МИНЕРАЛкортикоиды!"},
+  {category:"Мочегонные", question:"Эплеренон применяют при:", correct:"ХСН", wrong:["артериальной гипертензии","первичном гиперальдостеронизме","острой почечной недостаточности"], mnemo:"ЭПЛеренон = для СЕРДЦА (ХСН). Кардиопротектор!"},
+  {category:"Мочегонные", question:"Триамтерен в почках:", correct:"прямо блокирует натриевые каналы апикальной мембраны дистальных извитых канальцев", wrong:["улучшает фильтрацию в клубочках","блокирует рецепторы минералокортикоидов","ингибирует симпорт Na+-Cl-"], mnemo:"ТРИАМтерен = ТРИ (прямой) = БЛОКИРУЕТ Na-каналы напрямую!"},
+
+  // 5.2 КАРДИОТОНИЧЕСКИЕ
+  {category:"Кардиотонические", question:"Порошок листьев наперстянки впервые применил:", correct:"У. Уитеринг", wrong:["В. Сертюрнер","Т. Сиденхем","К. Линней"], mnemo:"УИтеринг = УИ (наперстянка). УИТЕРИНГ = наперстянка!"},
+  {category:"Кардиотонические", question:"Гликон в составе сердечных гликозидов оказывает влияние на их:", correct:"фармакокинетику", wrong:["фармакодинамику","токсичность","эффективность"], mnemo:"ГЛИКОН = ГЛЮкоза (сахар). Влияет на КИНетику!"},
+  {category:"Кардиотонические", question:"Химический антагонист сердечных гликозидов — это:", correct:"калия перманганат", wrong:["натрия тиосульфат","активированный уголь","димеркаптопропансульфонат натрия"], mnemo:"ПЕРМАНГАНат = ОКИСЛЯЕТ гликозиды. Химический антагонист!"},
+  {category:"Кардиотонические", question:"Нестероидное кардиотоническое средство — это:", correct:"левосимендан", wrong:["дигоксин","метопролол","дофамин"], mnemo:"ЛЕВОсимендан = НЕ steroid. Нестероидный кардиотоник!"},
+  {category:"Кардиотонические", question:"Левосимендан применяют при сердечной недостаточности:", correct:"острой", wrong:["хронической","врожденной","скрытой"], mnemo:"ЛЕВОсимендан = ЛЕЧЕНИЕ ОСТРОЙ СН!"},
+
+  // 5.3 АНТИАРИТМИЧЕСКИЕ
+  {category:"Антиаритмические", question:"В норме функцию водителя сердечного ритма выполняет:", correct:"синусный узел", wrong:["атриовентрикулярный узел","волокна Гиса-Пуркинье","предсердия"], mnemo:"СИНусный = СИНапс (начало). ВОДИТЕЛЬ ритма = СИНУСНЫЙ узел!"},
+  {category:"Антиаритмические", question:"Антиаритмическое средство IА класса — это:", correct:"прокаинамид", wrong:["лидокаин","пропранолол","верапамил"], mnemo:"IА = А = ПРОКАИНАмид. ПРОКАИН + амид!"},
+  {category:"Антиаритмические", question:"Прокаинамид прекращает циркуляцию волны возбуждения в сердце в результате:", correct:"удлинения ЭРП в зоне функционального блока", wrong:["укорочения ЭРП в зоне функционального блока","блокады натриевых каналов","активации калиевых каналов"], mnemo:"ПРОКАИНАмид = ПРОдолжает (удлиняет) ЭРП!"},
+  {category:"Антиаритмические", question:"Антиаритмическое средство IB класса — это:", correct:"лидокаин", wrong:["метопролол","прокаинамид","амиодарон"], mnemo:"IB = Б = ЛИДокаин. Лидокаин = IB!"},
+  {category:"Антиаритмические", question:"Антиаритмическое средство IV класса — это:", correct:"верапамил", wrong:["амиодарон","прокаинамид","пропранолол"], mnemo:"IV = 4 = ВЕРАпамил. Верапамил = блокатор Ca = IV класс!"},
+  {category:"Антиаритмические", question:"Верапамил в проводящей системе сердца блокирует:", correct:"открытые потенциалзависимые кальциевые каналы", wrong:["инактивированные потенциалзависимые кальциевые каналы","кальциевые каналы, управляемые β-адренорецепторами","калиевые каналы"], mnemo:"ВЕРАпамил = ВЕРА (faith) = ОТКРЫТЫЕ каналы!"},
+  {category:"Антиаритмические", question:"Только при желудочковых тахиаритмиях применяют:", correct:"лидокаин", wrong:["прокаинамид","верапамил","амиодарон"], mnemo:"ЛИДокаин = ЛИДер в ЖЕЛУДОЧКОВЫХ аритмиях!"},
+  {category:"Антиаритмические", question:"При атриовентрикулярной блокаде применяют:", correct:"атропин", wrong:["пропранолол","лидокаин","амиодарон"], mnemo:"АТРОпин = АТриум + ВЕНТрикул. Атропин при АВ блокаде!"},
+
+  // 4.1 ИНГАЛЯЦИОННЫЕ НАРКОЗНЫЕ
+  {category:"Наркозные (ингаляционные)", question:"Впервые ингаляционный наркоз диэтиловым эфиром успешно провел:", correct:"У. Мортон", wrong:["Х. Уэллс","Д. Симпсон","Н. Пирогов"], mnemo:"МОРТон = МОРт (смерть боли). МОРТОН = первый наркоз эфиром!"},
+  {category:"Наркозные (ингаляционные)", question:"Ингаляционные наркозные средства:", correct:"нарушают синаптическую передачу в ЦНС", wrong:["нарушают проведение потенциалов действия по афферентным нервам","блокируют нервно-мышечную передачу","угнетают дыхательный центр"], mnemo:"Ингаляционные = через ЛЕГКИЕ → ЦНС!"},
+  {category:"Наркозные (ингаляционные)", question:"При наркозе галотаном может развиться аритмия вследствие:", correct:"сенсибилизации β-адренорецепторов сердца к действию катехоламинов", wrong:["блокады симпатических ганглиев","угнетения центра блуждающего нерва","прямого токсического действия на миокард"], mnemo:"ГАЛОтан = сенсибилизация к КАТЕХОЛАМИНАМ. Аритмия!"},
+  {category:"Наркозные (ингаляционные)", question:"Для профилактики остановки сердца при наркозе галотаном применяют:", correct:"фенилэфрин", wrong:["атропин","метопролол","эпинефрин"], mnemo:"ФЕНИЛЭФРИН = ФЕНИЛ (α-агонист). Профилактика при галотане!"},
+
+  // 4.2 НЕИНГАЛЯЦИОННЫЕ НАРКОЗНЫЕ
+  {category:"Наркозные (неингаляционные)", question:"Неингаляционное наркозное средство короткого действия — это:", correct:"пропофол", wrong:["тиопентал натрия","кетамин","натрия оксибутират"], mnemo:"ПРОПОфол = ПРОПО (быстро) + фол. КОРОТКОЕ действие!"},
+  {category:"Наркозные (неингаляционные)", question:"Тиопентал натрия оказывает непродолжительное наркозное действие вследствие:", correct:"депонирования в жировой ткани", wrong:["быстрой экскреции почками в неизмененном виде","быстрого окисления в печени","метаболизма в плазме крови"], mnemo:"ТИОпентал = ЖИР (депонируется). Жировая ткань = депо!"},
+  {category:"Наркозные (неингаляционные)", question:"Расслабление скелетных мышц при наркозе натрия оксибутиратом обусловлено:", correct:"накоплением ГАМК в спинном мозге", wrong:["блокадой н-холинорецепторов в нервно-мышечных синапсах","активацией ГАМК-А рецепторов","блокадой кальциевых каналов"], mnemo:"ОКСИБУТИРАТ = ГАМК. ГАМК в СПИННОМ мозге = расслабление!"},
+
+  // 4.5 ПРОТИВОЭПИЛЕПТИЧЕСКИЕ
+  {category:"Противоэпилептические", question:"При эпилепсии содержание ГАМК в головном мозге повышает:", correct:"вальпроевая кислота", wrong:["фенобарбитал","клоназепам","бензобарбитал"], mnemo:"ВАЛЬпроевая = ВАЛЬс + ГАМК. Повышает ГАМК!"},
+  {category:"Противоэпилептические", question:"Клоназепам применяют:", correct:"только при миоклонус-эпилепсии", wrong:["при всех клинических формах эпилепсии","для лечения невропатической боли","при генерализованных тонико-клонических припадках"], mnemo:"КЛОНазепам = КЛОНусы (миоклонус). Только МИОКЛОНУС-эпилепсия!"},
+
+  // 7.1 НПВС
+  {category:"НПВС", question:"НПВС оказывают противовоспалительное действие в результате ингибирования:", correct:"ЦОГ-2", wrong:["фосфолипазы А2","изомеразы","ЦОГ-1"], mnemo:"НПВС = ЦОГ-2 (воспаление). ЦОГ-1 = защита желудка!"},
+  {category:"НПВС", question:"Синдром Рея на фоне вирусных инфекций возникает при назначении:", correct:"ацетилсалициловой кислоты детям", wrong:["парацетамола детям","парацетамола пожилым людям","ибупрофена детям"], mnemo:"АСПИРИН + ВИРУС + ДЕТИ = РЕЙ (синдром Рея)!"},
+
+  // 7.3 АНТИГИСТАМИННЫЕ
+  {category:"Антигистаминные", question:"Кромоглициевую кислоту применяют ингаляционно для:", correct:"превентивной терапии при бронхиальной астме", wrong:["купирования бронхоспазма при бронхиальной астме","лечения хронической обструктивной болезни легких","лечения аллергического ринита"], mnemo:"КРОМОглициевая = КРОМ (превентивно). НЕ для купирования, а для ПРОФИЛАКТИКИ!"},
+
+  // 8.2 АНТИБИОТИКИ
+  {category:"Антибиотики", question:"Создатель отечественного пенициллина — это:", correct:"З.В. Ермольева", wrong:["Г.Ф. Гаузе","И.И. Мечников","А. Флеминг"], mnemo:"ЕРМОльева = ЕРМ (Россия). ОТЕЧЕСТВЕННЫЙ пенициллин!"},
+  {category:"Антибиотики", question:"Создатель стрептомицина — это:", correct:"З. Ваксман", wrong:["Г. Домагк","А. Флеминг","Э. Чейн"], mnemo:"ВАКСман = ВАКцина + СТРЕПтомицин!"},
+  {category:"Антибиотики", question:"От дозы антибиотика и вида микроорганизма зависит характер действия:", correct:"макролидов", wrong:["пенициллинов","рифампицина","аминогликозидов"], mnemo:"МАКРОлиды = МАКРО (большой) = зависит от дозы!"},
+  {category:"Антибиотики", question:"Синтез матричной РНК микроорганизмов нарушает:", correct:"рифампицин", wrong:["ванкомицин","эритромицин","гентамицин"], mnemo:"РИФампицин = РНК. Рифампицин → РНК-полимераза!"},
+  {category:"Антибиотики", question:"Антибиотики группы β-лактамов ингибируют у микроорганизмов:", correct:"транспептидазную активность пенициллинсвязывающих белков", wrong:["ДНК-зависимую РНК-полимеразу","пептидогликангидролазу","пептидилтрансферазу"], mnemo:"β-ЛАКТАМ = ТРАНСпептидаза!"},
+  {category:"Антибиотики", question:"Наиболее длительное действие оказывает:", correct:"бензатина бензилпенициллин", wrong:["феноксиметилпенициллин","бензилпенициллина натриевая соль","оксациллин"], mnemo:"БЕНЗАТИН = БЕНЗ (долго). САМЫЙ ДОЛГИЙ!"},
+  {category:"Антибиотики", question:"Для профилактики рецидивов ревматизма и рожи применяют:", correct:"бензатина бензилпенициллин", wrong:["бензилпенициллина натриевую соль","оксациллин","цефтриаксон"], mnemo:"БЕНЗАТИН = долго действует = для ПРОФИЛАКТИКИ ревматизма!"},
+  {category:"Антибиотики", question:"К действию β-лактаз метициллинчувствительных стафилококков устойчив:", correct:"оксациллин", wrong:["бензатина бензилпенициллин","амоксициллин","феноксиметилпенициллин"], mnemo:"ОКСАциллин = ОКС (устойчивый). УСТОЙЧИВ к β-лактазам!"},
+  {category:"Антибиотики", question:"Цефалоспорины нарушают у микроорганизмов:", correct:"синтез клеточной стенки", wrong:["синтез белка на рибосомах","проницаемость цитоплазматической мембраны","синтез матричной РНК"], mnemo:"ЦЕФАЛОспорины = как пенициллины = КЛЕТОЧНАЯ СТЕНКА!"},
+  {category:"Антибиотики", question:"Цефалоспорин V генерации — это:", correct:"цефтаролина фосамил", wrong:["цефалексин","цефтазидим","цефотаксим"], mnemo:"V = 5 = ЦЕФТАРОЛИН (новый)!"},
+  {category:"Антибиотики", question:"Побочный эффект цефоперазона — это:", correct:"замедление инактивации ацетальдегида при приеме этанола", wrong:["некроз почечных канальцев","повышение АД","псевдомембранозный колит"], mnemo:"ЦЕФоперозон = ОПЬЯНЕНИЕ (алкоголь). Цефоперазон + алкоголь = реакция!"},
+  {category:"Антибиотики", question:"Имипенем инактивируется:", correct:"дегидропептидазой-1 проксимальных извитых канальцев почек", wrong:["β-лактамазами грамположительных бактерий","печеночными ферментами","плазменными протеазами"], mnemo:"ИМИПЕНем = ПОЧКИ (дегидропептидаза-1)!"},
+  {category:"Антибиотики", question:"Грамицидин С применяют преимущественно местно вследствие:", correct:"высокой токсичности", wrong:["недостаточной биодоступности при приеме внутрь","выраженной пресистемной элиминации","быстрого метаболизма в печени"], mnemo:"ГРАМИЦИДИН = ГРАМ (ядовитый). ВЫСОКАЯ ТОКСИЧНОСТЬ = только местно!"},
+  {category:"Антибиотики", question:"Рифампицин ингибирует у микроорганизмов:", correct:"ДНК-зависимую РНК-полимеразу", wrong:["обратную транскриптазу","пептидилтрансферазу","транспептидазу"], mnemo:"РИФампицин = РНК-полимераза!"},
+  {category:"Антибиотики", question:"Аминогликозиды подавляют:", correct:"внеклеточные аэробные бактерии", wrong:["анаэробные бактерии","внутриклеточные микроорганизмы","вирусы"], mnemo:"АМИНОгликозиды = АЭРОБЫ (нужен кислород)!"},
+  {category:"Антибиотики", question:"Наименьшей ото- и вестибулотоксичностью обладает:", correct:"нетилмицин", wrong:["амикацин","стрептомицин","гентамицин"], mnemo:"НЕтилмицин = НЕТ токсичности. НАИМЕНЬШАЯ токсичность!"},
+  {category:"Антибиотики", question:"Тетрациклины нарушают у микроорганизмов:", correct:"присоединение аминоацил-транспортной РНК к акцепторному участку на 30S субъединице рибосом", wrong:["синтез клеточной стенки","транслокацию полипептидной цепи на 50S субъединице рибосом","синтез матричной РНК"], mnemo:"ТЕТРАциклины = 30S (присоединение)!"},
+  {category:"Антибиотики", question:"Характер взаимодействия бензилпенициллина с тетрациклином — это:", correct:"антагонизм", wrong:["синергизм","индифферентность","потенцирование"], mnemo:"ПЕНИЦИЛЛИН (убивает растущие) + ТЕТРАЦИКЛИН (останавливает рост) = АНТАГОНИЗМ!"},
+  {category:"Антибиотики", question:"Тетрациклины нарушают формирование зубов вследствие:", correct:"связывания с кальция ортофосфатом зубов", wrong:["мутаций генов, кодирующих синтез белков дентина","угнетения остеобластов","нарушения минерализации"], mnemo:"ТЕТРАциклины = ТЕтра + КАЛЬЦИЙ. Связываются с кальцием ЗУБОВ!"},
+  {category:"Антибиотики", question:"Макролиды оказывают действие:", correct:"бактерицидное или бактериостатическое в зависимости от вида микроорганизма и дозы антибиотика", wrong:["только бактериостатическое","только бактерицидное","только при высоких дозах"], mnemo:"МАКРОлиды = МАКРО (большой выбор). Зависит от ДОЗЫ и МИКРОБА!"},
+  {category:"Антибиотики", question:"Макролиды нарушают у микроорганизмов:", correct:"синтез белка на 50S субъединице рибосом", wrong:["синтез клеточной стенки","проницаемость цитоплазматической мембраны","синтез белка на 30S субъединице рибосом"], mnemo:"МАКРОлиды = 50S (транслокация)!"},
+  {category:"Антибиотики", question:"Макролиды ингибируют у микроорганизмов:", correct:"транслокацию полипептидной цепи на 50S субъединице рибосом", wrong:["ДНК-зависимую РНК-полимеразу","транспептидазу пептидогликана","пептидилтрансферазу"], mnemo:"МАКРОлиды = ТРАНСлокация!"},
+  {category:"Антибиотики", question:"Макролиды усиливают перистальтику вследствие:", correct:"активации рецепторов мотилина в кишечнике", wrong:["активации м3-холинорецепторов кишечника","подавления нормальной микрофлоры кишечника","раздражения слизистой оболочки"], mnemo:"МАКРОлиды = МОТИЛИН (перистальтика)!"},
+  {category:"Антибиотики", question:"Хлорамфеникол нарушает у микроорганизмов синтез:", correct:"белка на 50S субъединице рибосом", wrong:["клеточной стенки","матричной РНК","белка на 30S субъединице рибосом"], mnemo:"ХЛОРамфеникол = ХЛОП (50S)!"},
+  {category:"Антибиотики", question:"Хлорамфеникол ингибирует у микроорганизмов:", correct:"пептидилтрансферазу", wrong:["транспептидазу пептидогликана","ДНК-зависимую РНК-полимеразу","протеиназу"], mnemo:"ХЛОРамфеникол = ПЕПТИДилтрансфераза!"},
+  {category:"Антибиотики", question:"Линкозамиды нарушают у микроорганизмов:", correct:"синтез белка на 50S субъединице рибосом", wrong:["синтез белка на 30S субъединице рибосом","синтез клеточной стенки","проницаемость цитоплазматической мембраны"], mnemo:"ЛИНКОзамиды = ЛИНК (связь) + 50S!"},
+  {category:"Антибиотики", question:"Линкозамиды ингибируют у микроорганизмов:", correct:"транслокацию полипептидной цепи на 50S субъединице рибосом", wrong:["ДНК-зависимую РНК-полимеразу","транспептидазу пептидогликана","пептидилтрансферазу"], mnemo:"ЛИНКОзамиды = ТРАНСлокация (как макролиды)!"},
+
+  // 8.11 ПРОТИВОГЕЛЬМИНТНЫЕ
+  {category:"Противогельминтные", question:"Мускулатуру гельминтов расслабляет:", correct:"пиперазина адипинат", wrong:["празиквантел","мебендазол","албендазол"], mnemo:"ПИПЕразин = ПИП (расслабляет). РЕЛАКС для гельминтов!"},
+  {category:"Противогельминтные", question:"При описторхозе применяют:", correct:"празиквантел", wrong:["мебендазол","левамизол","пирантел"], mnemo:"ОПИсторхоз = ПРАзиквантел!"},
+  {category:"Противогельминтные", question:"При педикулезе применяют:", correct:"перметрин", wrong:["бензилбензоат","пирантел","мебендазол"], mnemo:"ПЕДИкулез = ПЕРметрин. Педи (вши) → перметрин!"},
+
+  // 4.12 СЕДАТИВНЫЕ
+  {category:"Седативные", question:"Седативные средства усиливают процессы торможения в:", correct:"коре больших полушарий", wrong:["спинном мозге","лимбической системе","ретикулярной формации"], mnemo:"СЕДАтив = СЕД (голова). Тормозит КОРУ больших полушарий!"},
+
+  // 8.1 АНТИСЕПТИКИ
+  {category:"Антисептики", question:"Йод и натрия тиосульфат — это:", correct:"химические антагонисты", wrong:["физические антагонисты","физиологические антагонисты","синергисты"], mnemo:"ЙОД + ТИОсульфат = ХИМИЯ. Химическая реакция нейтрализации!"},
+  {category:"Антисептики", question:"Селективное противомикробное действие нитрофуранов обусловлено:", correct:"низкой активностью ферментов антиперекисной защиты у микроорганизмов", wrong:["резистентностью ДНК человека к генотоксическому действию","высокой активностью ферментов микроорганизмов","блокадой синтеза белка у бактерий"], mnemo:"НИТРОфураны = НИТРО (окисление). У микробов СЛАБАЯ антиперекисная защита!"},
+
+  // ПРОТИВООПУХОЛЕВЫЕ
+  {category:"Противоопухолевые", question:"Метаболиты алкилирующих средств в клетках опухолей:", correct:"устанавливают ковалентную связь с азотистыми основаниями ДНК", wrong:["нарушают полимеризацию β-тубулина в микротрубочках","стабилизируют комплекс топоизомеразы II с ДНК","ингибируют ДНК-зависимую РНК-полимеразу"], mnemo:"АЛКИЛ = АЛКИльная группа (сшивает). Ковалентная связь с ДНК!"},
+  {category:"Противоопухолевые", question:"Метотрексат в клетках опухолей:", correct:"в активной форме ингибирует дигидрофолатредуктазу", wrong:["активируется после присоединения остатков глутаминовой кислоты","ингибирует ДНК-зависимую РНК-полимеразу","нарушает полимеризацию β-тубулина"], mnemo:"МЕТОтрексад → ДИГИДРОФОЛАТредуктаза!"},
+  {category:"Противоопухолевые", question:"Меркаптопурин в клетках опухолей:", correct:"фосфорилируется в активный метаболит", wrong:["нарушает синтез пуриновых оснований для включения в ДНК и РНК","нарушает синтез пиримидиновых оснований","препятствует деполимеризации микротрубочек"], mnemo:"МЕРКАПТОпурин = МЕРКАПТО (фосфор). ФОСФОРИЛИРУЕТСЯ!"},
+  {category:"Противоопухолевые", question:"Фторурацил в опухолевых клетках:", correct:"нарушает синтез тимидиндифосфата для включения в ДНК", wrong:["преобразуется в свободные радикалы","ковалентно связывает ТГФ","вызывает сшивки и разрывы в молекуле ДНК"], mnemo:"ФТОР урацил = ФТОР (тимин). Нарушает синтез ТИМИДИНдифосфата!"},
+  {category:"Противоопухолевые", question:"Антрациклиновые антибиотики в опухолевых клетках:", correct:"встраиваются между азотистыми основаниями двух цепочек ДНК", wrong:["вызывают разрывы ДНК при участии топоизомеразы II","нарушают восстановление фолиевой кислоты в ТГФ","нарушают синтез азотистых оснований"], mnemo:"АНТРАциклины = АНТРацит (уголь) → ВСТРАИВАЮТСЯ между основаниями ДНК!"},
+  {category:"Противоопухолевые", question:"Винкаалкалоиды в опухолевых клетках:", correct:"связываются с β-тубулином и нарушают его полимеризацию в микротрубочках", wrong:["преобразуются в свободные радикалы","тормозят митоз в метафазе","ингибируют топоизомеразу II"], mnemo:"ВИНКАалкалоиды = ВИНКА (барвинок) → β-тубулин!"},
+  {category:"Противоопухолевые", question:"Препараты моноклональных антител:", correct:"получают методом генной инженерии", wrong:["блокируют рецепторы и антигены на клетках опухолей","вызывают разрывы ДНК в клетках опухолей","не оказывают иммунодепрессивное действие"], mnemo:"МОНОКЛОНАЛЬНЫЕ = ГЕННАЯ инженерия!"},
+  {category:"Противоопухолевые", question:"Ингибиторы киназы mTOR:", correct:"нарушают фосфорилирование киназы mTOR и зависимый от нее синтез белков и факторов трансляции в клетках опухолей", wrong:["преобразуются в свободные радикалы","препятствуют росту сосудов в опухолях","активируют митозы фибробластов в строме опухолей"], mnemo:"mTOR = mTOR (киназа). Ингибиторы mTOR → фосфорилирование!"},
+
+  // 4.13 АНТИДЕПРЕССАНТЫ
+  {category:"Антидепрессанты", question:"Тимоаналептический эффект вызывают:", correct:"антидепрессанты", wrong:["седативные средства","снотворные средства","анксиолитики"], mnemo:"ТИМОаналептический = ТИМОс (душа). АНТИдепрессанты = для души!"},
+  {category:"Антидепрессанты", question:"Имипрамин и амитриптилин в головном мозге:", correct:"тормозят нейрональный (обратный) захват серотонина и норадреналина", wrong:["ингибируют МАО","прямо активируют 5-НТ-рецепторы","блокируют D2-рецепторы"], mnemo:"ИМИПРАмин + АМИТРИПтилин = ТРИциклические. Тормозят захват СЕРОТОНИНА и НОРАДРЕНАЛИНА!"},
+  {category:"Антидепрессанты", question:"Препараты зверобоя продырявленного травы применяют как:", correct:"антидепрессанты", wrong:["антипсихотические средства","анксиолитики","седативные средства"], mnemo:"ЗВЕРОБОЙ = ЗВЕРЬ (настроение). Зверобой = АНТИДЕПРЕССАНТ!"},
+
+  // 4.4 СНОТВОРНЫЕ
+  {category:"Снотворные", question:"Снотворное средство длительного действия — это:", correct:"нитразепам", wrong:["золпидем","оксазепам","залеплон"], mnemo:"НИТРАзепам = НИТРА (долго). ДЛИТЕЛЬНОЕ действие!"},
+  {category:"Снотворные", question:"Лекарственные средства группы бензодиазепина в головном мозге:", correct:"активируют бензодиазепиновые рецепторы в мультирецепторном ГАМКА-комплексе", wrong:["блокируют бензодиазепиновые рецепторы в мультирецепторном ГАМКА-комплексе","блокируют NMDA-рецепторы","прямо активируют ГАМКА-рецепторы"], mnemo:"БЕНЗОдиазепины = БЕНЗО рецепторы. АКТИВИРУЮТ!"},
+  {category:"Снотворные", question:"При активации бензодиазепиновых рецепторов:", correct:"повышается аффинитет ГАМК к ГАМК А-рецептору", wrong:["нарушается кооперация ГАМК с ГАМК А-рецептором","уменьшается выделение ГАМК","блокируются хлорные каналы"], mnemo:"БЕНЗО = повышает АФФинитет ГАМК!"},
+  {category:"Снотворные", question:"Нитразепам:", correct:"ухудшает течение обструктивного ночного апноэ-гипопноэ", wrong:["ухудшает течение центрального ночного апноэ-гипопноэ","улучшает течение апноэ","не влияет на дыхание во сне"], mnemo:"НИТРА = расслабляет мышцы → ОБСТРУКТИВНОЕ апноэ хуже!"},
+  {category:"Снотворные", question:"Конкурентный антагонист снотворных средств группы бензодиазепина — это:", correct:"флумазенил", wrong:["атропин","налоксон","физостигмин"], mnemo:"ФЛУМазенил = ФЛУМ (против бензо). АНТАГОНИСТ бензодиазепинов!"},
+  {category:"Снотворные", question:"Нитразепам и флумазенил — это:", correct:"физиологические конкурентные антагонисты", wrong:["химические антагонисты","физиологические неконкурентные антагонисты","синергисты"], mnemo:"НИТРА + ФЛУМА = на одни рецепторы = КОНКУРЕНТНЫЕ!"},
+  {category:"Снотворные", question:"Зопиклон, золпидем и залеплон усиливают ГАМК-ергическое торможение преимущественно в:", correct:"ретикулярной формации среднего мозга", wrong:["лимбической системе","спинном мозге","коре больших полушарий"], mnemo:"Z-препараты = РЕТИКУЛЯРНАЯ формация!"},
+  {category:"Снотворные", question:"Побочные эффекты доксиламина обусловлены:", correct:"блокадой периферических м-холинорецепторов", wrong:["активацией периферических м-холинорецепторов","блокадой периферических н-холинорецепторов","активацией α-адренорецепторов"], mnemo:"ДОКСИламин = ДОКС (м-холиноблокатор)!"},
+  {category:"Снотворные", question:"Суворексант в головном мозге:", correct:"блокирует орексиновые рецепторы", wrong:["активирует бензодиазепиновые рецепторы","блокирует Н1-рецепторы","активирует ГАМКА-рецепторы"], mnemo:"СУВОрексант = СУВО (орексин). Блокирует ОРЕКСИНОВЫЕ рецепторы!"},
+  {category:"Снотворные", question:"Быструю фазу сна значительно подавляет:", correct:"нитразепам", wrong:["залеплон","золпидем","суворексант"], mnemo:"НИТРА (старый бензо) = подавляет БЫСТРУЮ фазу!"},
+  {category:"Снотворные", question:"При постсомнической инсомнии допустим прием перед сном:", correct:"зопиклона", wrong:["оксазепама","нитразепама","фенобарбитала"], mnemo:"ПОСТсомническая = после сна. ЗОПИклон = КОРОТКОЕ действие!"},
+
+  // 4.10 АНТИПСИХОТИЧЕСКИЕ
+  {category:"Антипсихотические", question:"Противорвотный эффект антипсихотических средств обусловлен блокадой в триггерной зоне рвотного центра:", correct:"D2-рецепторов", wrong:["5-НТ3-рецепторов","м-холинорецепторов","опиоидных рецепторов"], mnemo:"D2 = D (дофамин). Антипсихотики → D2 = противорвотное!"},
+  {category:"Антипсихотические", question:"Антипсихотические средства вызывают двигательные расстройства в результате:", correct:"блокады D-рецепторов стриатума", wrong:["активации двигательных зон коры больших полушарий","активации н-холинорецепторов скелетных мышц","активации м-холинорецепторов стриатума"], mnemo:"Двигательные расстройства = СТРИАТУМ + D-рецепторы!"},
+  {category:"Антипсихотические", question:"Хлорпромазин и норэпинефрин — это:", correct:"физиологические неконкурентные антагонисты", wrong:["синергисты","физиологические конкурентные антагонисты","химические антагонисты"], mnemo:"ХЛОРпромазин (снижает АД) + НОРэпинефрин (повышает) = НЕКОНКУРЕНТНЫЕ!"},
+  {category:"Антипсихотические", question:"Антипсихотические средства применяют для подавления рвоты при:", correct:"лучевой болезни и злокачественных опухолях", wrong:["воздушной и морской болезни","токсикозе беременных","пищевых отравлениях"], mnemo:"Антипсихотики = ЛУЧЕВАЯ + ОПУХОЛИ!"},
+  {category:"Антипсихотические", question:"Для нейролептаналгезии применяют комбинацию:", correct:"фентанил + дроперидол", wrong:["морфин + хлорпромазин","фентанил + диазепам","промедол + атаракс"], mnemo:"НЕЙРОлепт + АНАЛгезия = ДРОперидол + ФЕНТАнил!"},
+
+  // 4.8 ОПИОИДНЫЕ АНАЛЬГЕТИКИ
+  {category:"Опиоидные анальгетики", question:"Опиоидные рецепторы (μ, κ, δ) — это циторецепторы:", correct:"ассоциированные с Gi-белком", wrong:["ионных каналов","регуляторы транскрипции","протеинкиназы"], mnemo:"ОПИОиды = Gi-белок (тормозной)!"},
+  {category:"Опиоидные анальгетики", question:"Опиоидные анальгетики:", correct:"уменьшают боль любой этиологии", wrong:["селективно уменьшают боль, вызванную воспалением","эффективны только при невропатической боли","действуют только на висцеральную боль"], mnemo:"ОПИОиды = ЛЮБАЯ боль!"},
+  {category:"Опиоидные анальгетики", question:"Наиболее выраженное анальгетическое действие оказывает:", correct:"фентанил", wrong:["морфин","бупренорфин","буторфанол"], mnemo:"ФЕНТАнил = ФЕНТ (сильный). САМЫЙ СИЛЬНЫЙ!"},
+  {category:"Опиоидные анальгетики", question:"Морфин суживает зрачки в результате:", correct:"активации опиоидных рецепторов в ядре глазодвигательного нерва", wrong:["прямой активации м3-холинорецепторов круговой мышцы радужки","ингибирования холинэстеразы в средах глаза","блокады α1-адренорецепторов радиальной мышцы"], mnemo:"МОРФИН = МИОЗ (зрачок). Морфин → ядро глазодвигательного нерва!"},
+  {category:"Опиоидные анальгетики", question:"Физиологический неконкурентный антагонист морфина — это:", correct:"налоксон", wrong:["атропин","калия перманганат","димеркаптопропансульфонат натрия"], mnemo:"НАЛоксон = НАЛ (против опиоидов)!"},
+  {category:"Опиоидные анальгетики", question:"Химический антагонист морфина — это:", correct:"калия перманганат", wrong:["атропин","димеркаптопропансульфонат натрия","налоксон"], mnemo:"ПЕРМАНГАНат = ОКИСЛЯЕТ морфин. ХИМИЧЕСКИЙ антагонист!"},
+  {category:"Опиоидные анальгетики", question:"Опиоидный анальгетик с наиболее коротким действием — это:", correct:"фентанил", wrong:["морфин","бупренорфин","буторфанол"], mnemo:"ФЕНТАнил = ФЕНТ (быстрый). КОРОТКОЕ действие!"},
+  {category:"Опиоидные анальгетики", question:"Для нейролептаналгезии применяют комбинацию:", correct:"фентанил + дроперидол", wrong:["морфин + хлорпромазин","фентанил + диазепам","тримеперидин + дроперидол"], mnemo:"НЕЙРОлепт + АНАЛгезия = ДРОперидол + ФЕНТАнил!"},
+  {category:"Опиоидные анальгетики", question:"Для атаралгезии применяют комбинацию:", correct:"фентанил + диазепам", wrong:["фентанил + дроперидол","тримеперидин + дроперидол","морфин + реланиум"], mnemo:"АТАрралгезия = АТА (успокоение) = ДИАЗЕпам + ФЕНТАнил!"},
+  {category:"Опиоидные анальгетики", question:"Опиоидные анальгетики вызывают зависимость:", correct:"психическую и физическую", wrong:["только психическую","только физическую","не вызывают зависимости"], mnemo:"ОПИОиды = ДВОЙНАЯ зависимость. Психическая + Физическая!"},
+
+  // 8.8 ПРОТИВОГРИБКОВЫЕ
+  {category:"Противогрибковые", question:"Полиеновые антибиотики оказывают действие:", correct:"фунгицидное или фунгистатическое в зависимости от концентрации антибиотика и вида гриба", wrong:["только фунгицидное","только фунгистатическое","не оказывают противогрибкового действия"], mnemo:"ПОЛИЕНы = ПОЛИ (разное). Зависит от КОНЦЕНТРАЦИИ и ВИДА гриба!"},
+  {category:"Противогрибковые", question:"Амфотерицин В оказывает селективное противогрибковое действие, так как у грибов:", correct:"связывается со специфическим стерином цитоплазматической мембраны — эргостерином", wrong:["связывается с холестерином цитоплазматической мембраны","блокирует синтез ДНК","ингибирует рибосомы"], mnemo:"АМФОТЕРицин = ЭРГОстерин (грибной)!"},
+  {category:"Противогрибковые", question:"Нистатин при приеме внутрь:", correct:"не всасывается в кровь из кишечника", wrong:["обладает высокой биодоступностью","инактивируется в кислой среде желудка","быстро метаболизируется в печени"], mnemo:"НИСТАтин = НИСт (не всасывается)!"},
+  {category:"Противогрибковые", question:"Нистатин и натамицин применяют при:", correct:"кандидозе кожи и половых органов", wrong:["дерматомикозах","инвазивных микозах","системных микозах"], mnemo:"НИСТА + НАТА = КАНДИда (местно)!"},
+  {category:"Противогрибковые", question:"Противогрибковые средства — производные имидазола и триазола:", correct:"обладают широким противогрибковым спектром", wrong:["селективно подавляют грибы рода Candida","селективно подавляют возбудителей инвазивных микозов","действуют только на бактерии"], mnemo:"ИМИДАЗОЛ + ТРИАЗОЛ = ШИРОКИЙ спектр!"},
+  {category:"Противогрибковые", question:"Кетоконазол:", correct:"лучше всасывается при кислой реакции пищеварительных соков", wrong:["накапливается в клетках, содержащих кератин","хорошо проникает в головной мозг","является индуктором изоферментов цитохрома Р450"], mnemo:"КЕТОконазол = КЕТО (кислота). Кетоконазол → КИСЛАЯ среда!"},
+  {category:"Противогрибковые", question:"Противогрибковое средство группы эхинокандинов — это:", correct:"каспофунгин", wrong:["флуконазол","тербинафин","клотримазол"], mnemo:"ЭХИНОкандины = КАСПОфунгин!"},
+  {category:"Противогрибковые", question:"Каспофунгин ингибирует у грибов:", correct:"1,3-β-D-глюкансинтазу", wrong:["14-α-деметилазу","сквален-2,3-эпоксидазу","синтез эргостерола"], mnemo:"КАСПОфунгин = ГЛЮКАНсинтаза!"},
+
+  // 8.10 ПРОТИВОПРОТОЗОЙНЫЕ
+  {category:"Противопротозойные", question:"Гамонтоцидное противомалярийное средство — это:", correct:"хлорохин", wrong:["пириметамин","мефлохин","хинин"], mnemo:"ХЛОРОхин = ХЛОРО (гамонтоцид)!"},
+  {category:"Противопротозойные", question:"Метронидазол у простейших:", correct:"нарушает транспорт электронов при участии ферредоксина в гидросономах", wrong:["нарушает транспорт электронов при участии цитохромов в митохондриях","уменьшает активность ферментов цикла трикарбоновых кислот","блокирует синтез ДНК"], mnemo:"МЕТРОнидазол = ФЕРРЕДОКСИН (гидросономы)!"},
+
+  // 8.7 ПРОТИВОТУБЕРКУЛЕЗНЫЕ
+  {category:"Противотуберкулезные", question:"Узнавание кодона матричной РНК антикодоном транспортной РНК у микобактерий туберкулеза нарушают:", correct:"стрептомицин", wrong:["канамицин","рифампицин","ломефлоксацин"], mnemo:"СТРЕПтомицин = СТРЕП (30S). Узнавание кодонов!"},
+  {category:"Противотуберкулезные", question:"Синтез фолиевой кислоты у микобактерий туберкулеза нарушает:", correct:"аминосалициловая кислота", wrong:["этамбутол","рифампицин","изониазид"], mnemo:"АМИНОСАЛИЦИЛовая = САЛИЦИЛ (фолиевая)!"},
+  {category:"Противотуберкулезные", question:"Больным с высокой скоростью ацетилирования изониазид назначают в дозах:", correct:"более высоких, чем средняя терапевтическая доза", wrong:["уменьшенных по сравнению со средней терапевтической дозой","равных средней терапевтической дозе","внутривенно"], mnemo:"Быстрое АЦЕТИЛИРОВАНИЕ = быстрее выводится = БОЛЬШАЯ доза!"},
+  {category:"Противотуберкулезные", question:"Цель комбинированной терапии туберкулеза — это:", correct:"преодоление резистентности микобактерий", wrong:["расширение противомикробного спектра лекарственных средств","уменьшение побочных эффектов лекарственных средств","сокращение срока лечения"], mnemo:"КОМБИнация = против РЕЗИСТЕНТНОСТИ!"}
+];
+
+// ============ ОЗВУЧКА ============
+let soundEnabled = true;
+let voices = [];
+let selectedVoice = null;
+let mouthInterval = null;
+
+// Инициализация голосов
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  // Ищем русский голос
+  selectedVoice = voices.find(v => v.lang === 'ru-RU') ||
+                  voices.find(v => v.lang.startsWith('ru')) ||
+                  voices.find(v => v.lang.startsWith('ru')) ||
+                  null;
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+// Функция озвучки
+function speak(text) {
+  if (!soundEnabled || !('speechSynthesis' in window)) return;
+
+  // Остановить предыдущее
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+
+  // Настройки голоса "Ашота"
+  if (selectedVoice) utterance.voice = selectedVoice;
+  utterance.lang = 'ru-RU';
+  utterance.rate = 1.05; // Чуть быстрее для колорита
+  utterance.pitch = 0.85; // Ниже для мужского голоса
+  utterance.volume = 1;
+
+  // Анимация рта при озвучке
+  const mouth = document.getElementById('mouth');
+  const ashot = document.getElementById('ashot');
+
+  utterance.onstart = () => {
+    if (mouth) mouth.classList.add('open');
+    if (ashot) ashot.classList.add('speaking');
+    showSpeakingIndicator(text);
+  };
+
+  utterance.onend = () => {
+    if (mouth) mouth.classList.remove('open');
+    if (ashot) ashot.classList.remove('speaking');
+    hideSpeakingIndicator();
+  };
+
+  utterance.onerror = () => {
+    if (mouth) mouth.classList.remove('open');
+    if (ashot) ashot.classList.remove('speaking');
+    hideSpeakingIndicator();
+  };
+
+  // Анимация рта во время речи
+  if (mouthInterval) clearInterval(mouthInterval);
+  mouthInterval = setInterval(() => {
+    if (mouth) mouth.classList.toggle('open');
+  }, 150);
+
+  setTimeout(() => {
+    if (mouthInterval) {
+      clearInterval(mouthInterval);
+      mouthInterval = null;
+    }
+    if (mouth) mouth.classList.remove('open');
+  }, text.length * 80 + 500);
+
+  speechSynthesis.speak(utterance);
+}
+
+// Индикатор "Ашот говорит..."
+function showSpeakingIndicator(text) {
+  const indicator = document.getElementById('speakingIndicator');
+  if (!indicator) return;
+  indicator.textContent = text.length > 40 ? text.substring(0, 40) + '...' : text;
+  indicator.classList.add('show');
+}
+
+function hideSpeakingIndicator() {
+  const indicator = document.getElementById('speakingIndicator');
+  if (indicator) indicator.classList.remove('show');
+}
+
+// Переключение звука
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('soundToggle');
+  if (soundEnabled) {
+    btn.textContent = '🔊';
+    btn.classList.remove('muted');
+    speak("Салам алейкум, брат! Звук включен!");
+  } else {
+    btn.textContent = '🔇';
+    btn.classList.add('muted');
+    speechSynthesis.cancel();
+    hideSpeakingIndicator();
+    const mouth = document.getElementById('mouth');
+    const ashot = document.getElementById('ashot');
+    if (mouth) mouth.classList.remove('open');
+    if (ashot) ashot.classList.remove('speaking');
+  }
+}
+
+// ============ КОНЕЦ ОЗВУЧКИ ============
+
+const correctPhrases = [
+  "Ай молодец брат! Держи шаурму!",
+  "Брат, ты красавчик! Шаурма твоя!",
+  "Ай-яй-яй, умный какой! Кушай шаурму!",
+  "Брат, Ашот доволен! Шаурма с мясом!",
+  "Верняк! Двойная шаурма тебе, брат!",
+  "Ай да брат! Острая шаурма для умного!",
+  "Молодец, брат! Шаурма с чесночным соусом!",
+  "Ай, какой умный! Шаурма XXL!",
+  "Брат, ты сдал бы экзамен Ашоту! Шаурма!",
+  "Верно, брат! Лезгинку тебе и шаурму!",
+  "Ай молодец! Ашот танцует для тебя!",
+  "Брат, ты машина! Шаурма с двойным мясом!",
+  "Умница! Шаурма с халапеньо для тебя!",
+  "Брат, ты гений шаурмы! Держи!",
+  "Ай, какой умный брат! Кушай на здоровье!",
+  "Брат, ты как Ашот, знаешь всё! Шаурма!",
+  "Верно! Ашот из тачки руку с шаурмой высунул!",
+  "Брат, ты как навигатор в фармакологии! Шаурма!",
+  "Ай да голова! Шаурма с лавашом хрустящим!",
+  "Брат, ты как фентанил, быстрый и мощный! Шаурма!"
+];
+
+const wrongPhrases = [
+  "Брат, ты чё? Тётя Гуля антидепрессанты выпила и пельменями до 5 подъезда срать будет!",
+  "Ай-яй-яй, брат! Шаурма сегодня не для тебя!",
+  "Брат, ты как Джерри из Рика и Морти, опять мимо!",
+  "Брат, у тебя в голове вместо мозга лаваш пустой!",
+  "Ай, брат! Ашот плачет в своей тачке!",
+  "Брат, ты что, на Кавказе впервые? Шаурма обиделась!",
+  "Брат, это как шаурма без мяса, вообще не то!",
+  "Ай-яй-яй! Брат, иди поучи, а то Ашот расстроился!",
+  "Брат, ты как варфарин при беременности, опасный ответ!",
+  "Ай, брат! Тётя Гуля опять с антидепрессантами на лавочке!",
+  "Брат, ты как нифедипин быстрого высвобождения, рефлекторный прокол!",
+  "Ай, брат! Шаурма уехала в другое измерение!",
+  "Брат, ты как гепарин без протамина, кровотечение знаний!",
+  "Ай-яй-яй! Ашот из тачки рукой крутит у виска!",
+  "Брат, ты как тетрациклин, зубы портит, знания тоже!",
+  "Ай, брат! Марселин из Времени приключений смеётся над тобой!",
+  "Брат, ты как клофелин при отмене, синдром отдачи знаний!",
+  "Ай-яй-яй! Шаурма превратилась в тыкву, брат!",
+  "Брат, ты как линкозамиды, не туда попал!",
+  "Ай, брат! Ашот сейчас лезгинку от горя танцевать будет!"
+];
+
+let currentQuestion = 0;
+let score = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let memorizedCount = 0;
+let answered = false;
+let shuffledQuestions = [];
+let currentFilter = 'all';
+let currentMode = 'test';
+let mistakes = [];
+let memorized = new Set();
+let firstInteraction = false;
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initFilters() {
+  const cats = [...new Set(questions.map(q => q.category))];
+  const bar = document.getElementById('filterBar');
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.dataset.cat = cat;
+    btn.textContent = cat;
+    btn.onclick = () => setFilter(cat);
+    bar.appendChild(btn);
+  });
+  document.querySelector('[data-cat="all"]').onclick = () => setFilter('all');
+}
+
+function setFilter(cat) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.cat === cat);
+  });
+  initQuiz();
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  initQuiz();
+  if (mode === 'mistakes') {
+    speak("Повторяем ошибки, брат! Запоминай!");
+  } else if (mode === 'learn') {
+    speak("Режим заучивания! Читай мнемоники, брат!");
+  } else {
+    speak("Погнали тест, брат! Выбирай!");
+  }
+}
+
+function showSpeech(text) {
+  const speech = document.getElementById('speech');
+  speech.textContent = text;
+}
+
+function setAshotMood(mood) {
+  const ashot = document.getElementById('ashot');
+  const eyeL = document.getElementById('eyeL');
+  const eyeR = document.getElementById('eyeR');
+  ashot.classList.remove('dancing');
+  eyeL.classList.remove('happy');
+  eyeR.classList.remove('happy');
+  if (mood === 'happy') {
+    ashot.classList.add('dancing');
+    eyeL.classList.add('happy');
+    eyeR.classList.add('happy');
+  }
+}
+
+function spawnShawarmas() {
+  for (let i = 0; i < 6; i++) {
+    setTimeout(() => {
+      const s = document.createElement('div');
+      s.className = 'flying-shawarma';
+      s.textContent = ['🌯','🧠','✨'][Math.floor(Math.random()*3)];
+      s.style.left = (Math.random() * 80 + 10) + '%';
+      s.style.top = '70%';
+      s.style.animationDuration = (1 + Math.random()) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2000);
+    }, i * 100);
+  }
+}
+
+function initQuiz() {
+  let pool;
+  if (currentFilter === 'all') {
+    pool = [...questions];
+  } else {
+    pool = questions.filter(q => q.category === currentFilter);
+  }
+
+  if (currentMode === 'mistakes') {
+    pool = pool.filter(q => mistakes.includes(q.question));
+    if (pool.length === 0) {
+      pool = questions.filter(q => currentFilter === 'all' || q.category === currentFilter);
+    }
+  }
+
+  shuffledQuestions = shuffleArray(pool);
+  currentQuestion = 0;
+  score = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  updateStats();
+  showQuestion();
+  setAshotMood('idle');
+}
+
+function showQuestion() {
+  if (currentQuestion >= shuffledQuestions.length) {
+    showFinal();
+    return;
+  }
+  answered = false;
+  const q = shuffledQuestions[currentQuestion];
+  document.getElementById('category').textContent = q.category;
+  document.getElementById('questionNumber').textContent = `ВОПРОС ${currentQuestion + 1} / ${shuffledQuestions.length}`;
+  document.getElementById('questionText').textContent = q.question;
+
+  const answersContainer = document.getElementById('answers');
+  answersContainer.innerHTML = '';
+
+  const allAnswers = shuffleArray([q.correct, ...q.wrong]);
+  allAnswers.forEach(ans => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = ans;
+    btn.onclick = () => selectAnswer(btn, ans, q);
+    answersContainer.appendChild(btn);
+  });
+
+  document.getElementById('feedback').classList.remove('show');
+  document.getElementById('feedback').classList.remove('correct','wrong');
+  document.getElementById('mnemo').classList.remove('show');
+  document.getElementById('nextBtn').classList.remove('show');
+  updateProgress();
+  setAshotMood('idle');
+  showSpeech("Выбирай, брат!");
+
+  // Озвучка вопроса
+  if (firstInteraction) {
+    speak("Вопрос " + (currentQuestion + 1) + ". " + q.question);
+  }
+
+  // Режим заучивания — сразу показываем мнемонику
+  if (currentMode === 'learn') {
+    setTimeout(() => {
+      const mnemoBox = document.getElementById('mnemo');
+      mnemoBox.textContent = q.mnemo;
+      mnemoBox.classList.add('show');
+      document.getElementById('nextBtn').classList.add('show');
+      if (firstInteraction) {
+        speak("Запомни, брат! " + q.mnemo);
+      }
+    }, 800);
+  }
+}
+
+function selectAnswer(btn, selected, q) {
+  if (answered) return;
+  answered = true;
+
+  // Первый клик — разблокируем звук (требование браузеров)
+  if (!firstInteraction) {
+    firstInteraction = true;
+    if (soundEnabled) {
+      setTimeout(() => speak("Салам алейкум, брат! Погнали!"), 300);
+    }
+  }
+
+  const buttons = document.querySelectorAll('.answer-btn');
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.textContent === q.correct) b.classList.add('correct');
+  });
+
+  const feedback = document.getElementById('feedback');
+  const mnemoBox = document.getElementById('mnemo');
+
+  if (selected === q.correct) {
+    score += 1;
+    correctCount++;
+    feedback.className = 'feedback show correct';
+    const phrase = correctPhrases[Math.floor(Math.random() * correctPhrases.length)];
+    feedback.innerHTML = `🌯 +1 ШАУРМА!<span class="sub-text">${phrase}</span>`;
+    setAshotMood('happy');
+    spawnShawarmas();
+    showSpeech("Молодец!");
+
+    // Озвучка правильного ответа
+    if (soundEnabled) {
+      setTimeout(() => {
+        speak(phrase + ". Правильный ответ: " + q.correct + ". Запомни: " + q.mnemo);
+      }, 200);
+    }
+  } else {
+    btn.classList.add('wrong');
+    wrongCount++;
+    if (!mistakes.includes(q.question)) {
+      mistakes.push(q.question);
+    }
+    feedback.className = 'feedback show wrong';
+    const phrase = wrongPhrases[Math.floor(Math.random() * wrongPhrases.length)];
+    feedback.innerHTML = `💔 ПРОКОЛ!<span class="sub-text">${phrase}</span><span class="correct-answer">Правильный ответ: ${q.correct}</span>`;
+    setAshotMood('idle');
+    showSpeech("Эх, брат...");
+
+    // Озвучка неправильного ответа
+    if (soundEnabled) {
+      setTimeout(() => {
+        speak(phrase + ". Правильный ответ: " + q.correct + ". Запомни, брат: " + q.mnemo);
+      }, 200);
+    }
+  }
+
+  // Показываем мнемонику
+  mnemoBox.textContent = q.mnemo;
+  mnemoBox.classList.add('show');
+
+  // Запоминаем
+  if (!memorized.has(q.question)) {
+    memorized.add(q.question);
+    memorizedCount = memorized.size;
+  }
+
+  updateStats();
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  showQuestion();
+}
+
+function updateStats() {
+  document.getElementById('score').textContent = score;
+  document.getElementById('correct').textContent = correctCount;
+  document.getElementById('wrong').textContent = wrongCount;
+  document.getElementById('memorized').textContent = memorizedCount;
+}
+
+function updateProgress() {
+  const total = shuffledQuestions.length;
+  const percent = (currentQuestion / total) * 100;
+  document.getElementById('progressBar').style.width = percent + '%';
+  document.getElementById('progressText').textContent = `${currentQuestion} / ${total}`;
+}
+
+function showFinal() {
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('finalScreen').classList.add('show');
+  const total = shuffledQuestions.length;
+  const percent = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+  document.getElementById('finalScore').textContent = `🌯 ${correctCount} / ${total}`;
+
+  let message = '';
+  let voiceMessage = '';
+  if (percent === 100) {
+    message = 'АЙ БРАТ! ТЫ ГЕНИЙ! Все шаурмы твои! 🧠🌯🌯🌯';
+    voiceMessage = "Ай брат! Ты гений! Все шаурмы твои! Ашот тобой гордится! Лезгинку танцую!";
+  } else if (percent >= 80) {
+    message = 'Брат, ты красавчик! Мозги полные! Ашот гордится!';
+    voiceMessage = "Брат, ты красавчик! Мозги полные! Ашот гордится! Двойная шаурма тебе!";
+  } else if (percent >= 60) {
+    message = 'Неплохо брат! Но повтори ошибки — там мнемоники ждут!';
+    voiceMessage = "Неплохо брат! Но повтори ошибки! Там мнемоники ждут!";
+  } else if (percent >= 40) {
+    message = 'Брат, читай мнемоники внимательнее! Ашот верит в тебя!';
+    voiceMessage = "Брат, читай мнемоники внимательнее! Ашот верит в тебя!";
+  } else {
+    message = 'Ай-яй-яй! Брат, иди в режим ЗАУЧИВАНИЕ — там все мнемоники сразу!';
+    voiceMessage = "Ай-яй-яй! Брат, иди в режим заучивание! Там все мнемоники сразу!";
+  }
+
+  document.getElementById('finalMessage').textContent = message;
+
+  if (soundEnabled) {
+    setTimeout(() => speak(voiceMessage), 500);
+  }
+}
+
+function restartQuiz() {
+  document.getElementById('finalScreen').classList.remove('show');
+  document.getElementById('quizContainer').style.display = 'block';
+  initQuiz();
+  if (soundEnabled) {
+    setTimeout(() => speak("Ещё раз, брат! Погнали!"), 300);
+  }
+}
+
+// Инициализация
+initFilters();
+initQuiz();
+
+// Приветствие при первом взаимодействии (браузеры требуют клик для звука)
+document.body.addEventListener('click', function initAudio() {
+  if (!firstInteraction && soundEnabled) {
+    // Небольшая пауза чтобы не конфликтовать с другими действиями
+    setTimeout(() => {
+      if (!firstInteraction) {
+        firstInteraction = true;
+        speak("Салам алейкум, брат! Добро пожаловать к Ашоту! Погнали учить фармакологию!");
+      }
+    }, 100);
+  }
+}, { once: false });
+
+// Приветствие при загрузке (если браузер разрешит)
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    if (!firstInteraction && soundEnabled) {
+      // Попытка запустить звук (может не сработать без клика)
+     1 try {
+        const testUtterance = new SpeechSynthesisUtterance("Салам!");
+        testUtterance.volume = 0;
+        speechSynthesis.speak(testUtterance);
+      } catch(e) {}
+    }
+  }, 500);
+});
+</script>
+
+</body>
+</html>
